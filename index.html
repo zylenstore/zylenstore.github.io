@@ -606,6 +606,152 @@
       margin-top: 10px;
     }
 
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #09080f;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--purple-main);
+      color: #fff;
+    }
+
+    .edition-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .edition-pill-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #09080f;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .edition-pill-btn.active {
+      background: rgba(124, 58, 237, 0.24);
+      border-color: var(--purple-bright);
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.35);
+    }
+
+    .dp-swatches {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+
+    .dp-swatch {
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+    }
+
+    .dp-swatch.selected {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--purple-bright);
+      transform: scale(1.05);
+    }
+
+    .dp-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-box);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .dp-avatar-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 2px solid var(--purple-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-pixel);
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .dp-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .nav-dp-badge {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .tracker-dp-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid var(--purple-bright);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-pixel);
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
     .status-toast {
       position: fixed;
       bottom: 18px;
@@ -642,6 +788,7 @@
 
       <div class="nav-controls">
         <button type="button" class="profile-pill" onclick="openDcModal()">
+          <span id="navDpBadge" class="nav-dp-badge"></span>
           <img id="navDcAvatar" class="dc-avatar-mini" src="" alt="DC" />
           <span id="navDcIcon">🎮</span>
           <span id="navProfileLabel">PROFILE</span>
@@ -665,8 +812,11 @@
       >
         <span>📷 FOLLOW US ON INSTAGRAM ↗</span>
       </a>
-      <button type="button" class="btn-secondary" onclick="closeMenuDrawer(); openDcModal();">
-        SIGN IN WITH DISCORD PROFILE
+      <button type="button" class="btn-secondary" onclick="closeMenuDrawer(); openDcModal('discord');">
+        SIGN IN WITH DISCORD
+      </button>
+      <button type="button" class="btn-secondary" onclick="closeMenuDrawer(); openDcModal('signup');">
+        CREATE ACCOUNT (IGN / DP)
       </button>
     </div>
   </header>
@@ -677,14 +827,15 @@
     <section class="card">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
         <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <img id="trackerDcAvatar" src="" alt="Avatar" style="display:none; width:38px; height:38px; border-radius:10px; border:1px solid #5865f2; object-fit:cover;" />
+          <div id="trackerDpBadge" class="tracker-dp-badge"></div>
+          <img id="trackerDcAvatar" src="" alt="Avatar" style="display:none; width:40px; height:40px; border-radius:11px; border:1px solid #5865f2; object-fit:cover;" />
           <div style="min-width:0;">
             <div style="font-family:var(--font-pixel); font-size:12px; color:#fff;" id="trackerUserTitle">GUEST PLAYER</div>
-            <div style="font-size:11px; color:var(--text-muted); margin-top:3px;" id="trackerUserSub">Tap Sign In DC to connect Discord &amp; save order status</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:3px;" id="trackerUserSub">Sign in with Discord or Create Account to save order status</div>
           </div>
         </div>
         <button type="button" class="profile-pill" id="trackerSignInBtn" onclick="openDcModal()" style="background:#5865f2; border-color:#7983f5; flex-shrink:0;">
-          SIGN IN DC
+          SIGN IN / UP
         </button>
       </div>
 
@@ -871,30 +1022,145 @@
 
   </main>
 
-  <!-- Discord Sign-In Options Modal -->
+  <!-- Account & Discord Sign-In Modal -->
   <div class="modal-backdrop" id="dcModal">
     <div class="modal-card">
       <div class="modal-head">
-        <span>DISCORD SIGN-IN OPTIONS</span>
+        <span id="accountModalTitle">ACCOUNT &amp; SIGN IN</span>
         <button type="button" class="close-btn" onclick="closeDcModal()">✕</button>
       </div>
 
       <div id="dcSignInFormBox">
-        <p style="font-size:11px; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
-          Continue with Discord to authorize your account (App ID: <strong style="color:#c4b5fd;">1581672064140443822</strong>) and save your order status:
-        </p>
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabBtnDiscord" onclick="switchAuthTab('discord')">
+            DISCORD LOGIN
+          </button>
+          <button type="button" class="auth-tab-btn" id="tabBtnSignup" onclick="switchAuthTab('signup')">
+            CREATE ACCOUNT
+          </button>
+        </div>
 
-        <button type="button" class="btn-discord" onclick="startDiscordOAuth()">
-          <span>CONTINUE WITH DISCORD</span>
-        </button>
+        <div id="authPaneDiscord">
+          <p style="font-size:11px; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+            Continue with Discord to authorize your account (App ID: <strong style="color:#c4b5fd;">1581672064140443822</strong>) and save your order status:
+          </p>
+
+          <button type="button" class="btn-discord" onclick="startDiscordOAuth()">
+            <span>CONTINUE WITH DISCORD</span>
+          </button>
+
+          <button type="button" class="btn-secondary" onclick="switchAuthTab('signup')" style="margin-top:12px;">
+            OR CREATE ACCOUNT WITH MINECRAFT IGN &amp; DP →
+          </button>
+        </div>
+
+        <form id="authPaneSignup" name="zylenSignupForm" action="#signup" method="post" autocomplete="on" style="display:none;" onsubmit="submitCreateAccount(event)">
+          <div class="dp-preview-row">
+            <div class="dp-avatar-circle" id="signupDpPreview" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);">
+              Z
+            </div>
+            <div style="flex:1; min-width:0;">
+              <div style="font-family:var(--font-pixel); font-size:10px; color:#fff; margin-bottom:4px;">
+                SET PROFILE DP
+              </div>
+              <div style="font-size:10px; color:var(--text-muted); margin-bottom:6px;">
+                Pick 1 of 6 DP colors or upload photo
+              </div>
+              <label style="display:inline-block; padding:5px 9px; border-radius:8px; background:#231e36; border:1px solid var(--border-purple); color:#c4b5fd; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
+                📷 UPLOAD DP PHOTO
+                <input type="file" id="dpPhotoInput" accept="image/*" style="display:none;" onchange="handleDpFileUpload(event, 'signup')" />
+              </label>
+              <button type="button" id="clearSignupPhotoBtn" onclick="clearCustomDpPhoto('signup')" style="display:none; margin-left:4px; padding:5px 8px; border-radius:8px; background:transparent; border:1px solid rgba(248,113,113,0.45); color:#fca5a5; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div style="font-family:var(--font-pixel); font-size:9px; color:#c4b5fd;">CHOOSE DP COLOR (6 COLORS)</div>
+          <div class="dp-swatches" id="signupColorSwatches">
+            <button type="button" class="dp-swatch selected" data-color="linear-gradient(135deg,#7c3aed,#4c1d95)" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);" onclick="selectDpColor(this, 'signup')" title="Royal Purple">1</button>
+            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#dc2626,#7f1d1d)" style="background:linear-gradient(135deg,#dc2626,#7f1d1d);" onclick="selectDpColor(this, 'signup')" title="Crimson Red">2</button>
+            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#0284c7,#0c4a6e)" style="background:linear-gradient(135deg,#0284c7,#0c4a6e);" onclick="selectDpColor(this, 'signup')" title="Electric Blue">3</button>
+            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#059669,#064e3b)" style="background:linear-gradient(135deg,#059669,#064e3b);" onclick="selectDpColor(this, 'signup')" title="Emerald Green">4</button>
+            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#f59e0b,#92400e)" style="background:linear-gradient(135deg,#f59e0b,#92400e);" onclick="selectDpColor(this, 'signup')" title="Golden Amber">5</button>
+            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#db2777,#831843)" style="background:linear-gradient(135deg,#db2777,#831843);" onclick="selectDpColor(this, 'signup')" title="Neon Pink">6</button>
+          </div>
+
+          <label for="regMcIgn" style="font-size:11px; color:#e5e7eb;">Minecraft IGN</label>
+          <input type="text" id="regMcIgn" name="nickname" autocomplete="nickname" autocapitalize="none" spellcheck="false" class="field-input" placeholder="e.g. Aroxic" required oninput="updateSignupDpPreview()" />
+
+          <div style="font-size:11px; color:#e5e7eb;">Edition</div>
+          <input type="hidden" id="regMcEdition" value="Cracked" />
+          <div class="edition-toggle-row" id="mcEditionButtons">
+            <button type="button" class="edition-pill-btn active" data-edition="Cracked" onclick="selectMcEdition(this)">
+              CRACKED
+            </button>
+            <button type="button" class="edition-pill-btn" data-edition="Premium" onclick="selectMcEdition(this)">
+              PREMIUM
+            </button>
+          </div>
+
+          <label for="regUsername" style="font-size:11px; color:#e5e7eb;">Username</label>
+          <input type="text" id="regUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" class="field-input" placeholder="Enter your username" required oninput="updateSignupDpPreview()" />
+
+          <label for="regPassword" style="font-size:11px; color:#e5e7eb;">Password</label>
+          <div style="position:relative; margin-top:6px; margin-bottom:12px;">
+            <input
+              type="password"
+              id="regPassword"
+              name="new-password"
+              autocomplete="new-password"
+              passwordrules="minlength: 12; required: lower; required: upper; required: digit; required: [-];"
+              class="field-input"
+              style="margin-top:0; margin-bottom:0; padding-right:42px;"
+              placeholder="Tap to use Google Suggest Password"
+              minlength="6"
+              required
+              onfocus="triggerPasswordSuggestHint()"
+            />
+            <button
+              type="button"
+              onclick="toggleRegPasswordVisibility()"
+              id="togglePwdEyeBtn"
+              aria-label="Show or hide password"
+              style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#a78bfa; font-size:13px; cursor:pointer; padding:4px;"
+            >
+              👁
+            </button>
+          </div>
+
+          <button type="submit" class="btn-primary">CREATE ACCOUNT &amp; SAVE DP</button>
+        </form>
       </div>
 
       <div id="dcLoggedInBox" style="display:none;">
-        <div class="sub-box">
-          <div style="font-family:var(--font-pixel); font-size:12px; color:#fff;" id="activeDcName">-</div>
-          <div style="font-size:11px; color:var(--text-muted); margin-top:4px;" id="activeDcMeta">-</div>
+        <div class="dp-preview-row">
+          <div class="dp-avatar-circle" id="activeDpPreview" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);">
+            Z
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-family:var(--font-pixel); font-size:12px; color:#fff;" id="activeDcName">-</div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:4px; word-break:break-word;" id="activeDcMeta">-</div>
+            <div style="margin-top:6px;">
+              <label style="display:inline-block; padding:5px 9px; border-radius:8px; background:#231e36; border:1px solid var(--border-purple); color:#c4b5fd; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
+                📷 CHANGE DP PHOTO
+                <input type="file" accept="image/*" style="display:none;" onchange="handleDpFileUpload(event, 'active')" />
+              </label>
+            </div>
+          </div>
         </div>
-        <button type="button" class="btn-secondary" onclick="signOutDc()">SWITCH / SIGN OUT DISCORD</button>
+
+        <div style="font-family:var(--font-pixel); font-size:9px; color:#c4b5fd;">CHANGE DP COLOR (6 COLORS)</div>
+        <div class="dp-swatches" id="activeColorSwatches">
+          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#7c3aed,#4c1d95)" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);" onclick="selectDpColor(this, 'active')" title="Royal Purple">1</button>
+          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#dc2626,#7f1d1d)" style="background:linear-gradient(135deg,#dc2626,#7f1d1d);" onclick="selectDpColor(this, 'active')" title="Crimson Red">2</button>
+          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#0284c7,#0c4a6e)" style="background:linear-gradient(135deg,#0284c7,#0c4a6e);" onclick="selectDpColor(this, 'active')" title="Electric Blue">3</button>
+          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#059669,#064e3b)" style="background:linear-gradient(135deg,#059669,#064e3b);" onclick="selectDpColor(this, 'active')" title="Emerald Green">4</button>
+          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#f59e0b,#92400e)" style="background:linear-gradient(135deg,#f59e0b,#92400e);" onclick="selectDpColor(this, 'active')" title="Golden Amber">5</button>
+          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#db2777,#831843)" style="background:linear-gradient(135deg,#db2777,#831843);" onclick="selectDpColor(this, 'active')" title="Neon Pink">6</button>
+        </div>
+
+        <button type="button" class="btn-secondary" onclick="signOutDc()">SWITCH / SIGN OUT ACCOUNT</button>
         <button type="button" class="btn-primary" onclick="closeDcModal()">DONE</button>
       </div>
     </div>
@@ -1018,12 +1284,24 @@
     };
 
     var USER_KEY = 'zylen_dc_user_v4';
+    var ACCOUNTS_KEY = 'zylen_registered_accounts_v1';
     var ORDERS_PREFIX = 'zylen_dc_orders_v4_';
+
+    var DP_COLORS = [
+      'linear-gradient(135deg,#7c3aed,#4c1d95)',
+      'linear-gradient(135deg,#dc2626,#7f1d1d)',
+      'linear-gradient(135deg,#0284c7,#0c4a6e)',
+      'linear-gradient(135deg,#059669,#064e3b)',
+      'linear-gradient(135deg,#f59e0b,#92400e)',
+      'linear-gradient(135deg,#db2777,#831843)'
+    ];
 
     var currentUser = null;
     var selectedItem = ITEMS.pack;
     var cartItems = {};
     var cartCount = 0;
+    var signupDpColor = DP_COLORS[0];
+    var signupDpPhoto = '';
 
     function syncCartBadge() {
       var total = 0;
@@ -1129,11 +1407,31 @@
       safeSetStorage(ORDERS_PREFIX + userId, JSON.stringify(list));
     }
 
+    function getInitialLetter(name) {
+      var clean = (name || 'Z').trim();
+      return clean ? clean.charAt(0).toUpperCase() : 'Z';
+    }
+
+    function renderDpElement(el, user, isFlex) {
+      if (!el || !user) return;
+      var color = user.dpColor || DP_COLORS[0];
+      if (user.avatarUrl) {
+        el.style.background = color;
+        el.innerHTML = '<img src="' + user.avatarUrl + '" alt="DP" style="width:100%;height:100%;object-fit:cover;display:block;" />';
+      } else {
+        el.style.background = color;
+        el.textContent = getInitialLetter(user.username);
+      }
+      el.style.display = isFlex ? 'flex' : 'inline-flex';
+    }
+
     function renderUserProfile() {
       var navLabel = document.getElementById('navProfileLabel');
       var navAvatar = document.getElementById('navDcAvatar');
+      var navDpBadge = document.getElementById('navDpBadge');
       var navIcon = document.getElementById('navDcIcon');
       var trackerAvatar = document.getElementById('trackerDcAvatar');
+      var trackerDpBadge = document.getElementById('trackerDpBadge');
       var userTitle = document.getElementById('trackerUserTitle');
       var userSub = document.getElementById('trackerUserSub');
       var signInBtn = document.getElementById('trackerSignInBtn');
@@ -1145,11 +1443,13 @@
       if (!currentUser) {
         navLabel.textContent = 'PROFILE';
         navAvatar.style.display = 'none';
+        navDpBadge.style.display = 'none';
         navIcon.style.display = 'inline';
         trackerAvatar.style.display = 'none';
+        trackerDpBadge.style.display = 'none';
         userTitle.textContent = 'GUEST PLAYER';
-        userSub.textContent = 'Tap Sign In DC to connect Discord & save order status';
-        signInBtn.textContent = 'SIGN IN DC';
+        userSub.textContent = 'Sign in with Discord or Create Account to save order status';
+        signInBtn.textContent = 'SIGN IN / UP';
         ordersBox.style.display = 'none';
         formBox.style.display = 'block';
         loggedBox.style.display = 'none';
@@ -1157,17 +1457,13 @@
       }
 
       navLabel.textContent = currentUser.username;
-      if (currentUser.avatarUrl) {
-        navAvatar.src = currentUser.avatarUrl;
-        navAvatar.style.display = 'inline-block';
-        navIcon.style.display = 'none';
-        trackerAvatar.src = currentUser.avatarUrl;
-        trackerAvatar.style.display = 'block';
-      } else {
-        navAvatar.style.display = 'none';
-        navIcon.style.display = 'inline';
-        trackerAvatar.style.display = 'none';
-      }
+      navIcon.style.display = 'none';
+      navAvatar.style.display = 'none';
+      trackerAvatar.style.display = 'none';
+
+      renderDpElement(navDpBadge, currentUser, false);
+      renderDpElement(trackerDpBadge, currentUser, true);
+      renderDpElement(document.getElementById('activeDpPreview'), currentUser, true);
 
       userTitle.textContent = currentUser.username;
       userSub.textContent = currentUser.meta;
@@ -1177,6 +1473,16 @@
       loggedBox.style.display = 'block';
       document.getElementById('activeDcName').textContent = currentUser.username;
       document.getElementById('activeDcMeta').textContent = currentUser.meta;
+
+      var activeSwatches = document.querySelectorAll('#activeColorSwatches .dp-swatch');
+      var curColor = currentUser.dpColor || DP_COLORS[0];
+      for (var s = 0; s < activeSwatches.length; s++) {
+        if (activeSwatches[s].getAttribute('data-color') === curColor) {
+          activeSwatches[s].classList.add('selected');
+        } else {
+          activeSwatches[s].classList.remove('selected');
+        }
+      }
 
       var orders = getUserOrders(currentUser.id);
       ordersBox.style.display = 'block';
@@ -1241,13 +1547,212 @@
       checkDiscordHashCallback();
     }
 
-    function openDcModal() {
+    function switchAuthTab(tab) {
+      var discordPane = document.getElementById('authPaneDiscord');
+      var signupPane = document.getElementById('authPaneSignup');
+      var btnDiscord = document.getElementById('tabBtnDiscord');
+      var btnSignup = document.getElementById('tabBtnSignup');
+
+      if (tab === 'signup') {
+        discordPane.style.display = 'none';
+        signupPane.style.display = 'block';
+        btnDiscord.classList.remove('active');
+        btnSignup.classList.add('active');
+        updateSignupDpPreview();
+      } else {
+        discordPane.style.display = 'block';
+        signupPane.style.display = 'none';
+        btnDiscord.classList.add('active');
+        btnSignup.classList.remove('active');
+      }
+    }
+
+    function openDcModal(defaultTab) {
       renderUserProfile();
+      if (!currentUser && defaultTab) {
+        switchAuthTab(defaultTab);
+      }
       document.getElementById('dcModal').classList.add('open');
     }
 
     function closeDcModal() {
       document.getElementById('dcModal').classList.remove('open');
+    }
+
+    function selectMcEdition(btn) {
+      if (!btn) return;
+      var edition = btn.getAttribute('data-edition') || 'Cracked';
+      var hiddenInput = document.getElementById('regMcEdition');
+      if (hiddenInput) hiddenInput.value = edition;
+      var btns = document.querySelectorAll('#mcEditionButtons .edition-pill-btn');
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].classList.remove('active');
+      }
+      btn.classList.add('active');
+    }
+
+    function updateSignupDpPreview() {
+      var box = document.getElementById('signupDpPreview');
+      var ignVal = document.getElementById('regMcIgn') ? document.getElementById('regMcIgn').value.trim() : '';
+      var userVal = document.getElementById('regUsername') ? document.getElementById('regUsername').value.trim() : '';
+      var labelSource = ignVal || userVal || 'Z';
+      box.style.background = signupDpColor;
+      if (signupDpPhoto) {
+        box.innerHTML = '<img src="' + signupDpPhoto + '" alt="DP" />';
+      } else {
+        box.textContent = getInitialLetter(labelSource);
+      }
+    }
+
+    var __pwdHintShown = false;
+    function triggerPasswordSuggestHint() {
+      if (!__pwdHintShown) {
+        __pwdHintShown = true;
+        showToast('Use Google Suggest Password on keyboard bar');
+      }
+    }
+
+    function toggleRegPasswordVisibility() {
+      var inp = document.getElementById('regPassword');
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function selectDpColor(btn, mode) {
+      var chosen = btn.getAttribute('data-color') || DP_COLORS[0];
+      var containerId = mode === 'active' ? 'activeColorSwatches' : 'signupColorSwatches';
+      var buttons = document.querySelectorAll('#' + containerId + ' .dp-swatch');
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('selected');
+      }
+      btn.classList.add('selected');
+
+      if (mode === 'active' && currentUser) {
+        currentUser.dpColor = chosen;
+        currentUser.avatarUrl = '';
+        safeSetStorage(USER_KEY, JSON.stringify(currentUser));
+        renderUserProfile();
+        showToast('DP color updated');
+      } else {
+        signupDpColor = chosen;
+        signupDpPhoto = '';
+        var clearBtn = document.getElementById('clearSignupPhotoBtn');
+        if (clearBtn) clearBtn.style.display = 'none';
+        updateSignupDpPreview();
+      }
+    }
+
+    function handleDpFileUpload(event, mode) {
+      var file = event.target && event.target.files ? event.target.files[0] : null;
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        var img = new Image();
+        img.onload = function () {
+          var canvas = document.createElement('canvas');
+          var size = 160;
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          var minSide = Math.min(img.width, img.height);
+          var sx = (img.width - minSide) / 2;
+          var sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          if (mode === 'active' && currentUser) {
+            currentUser.avatarUrl = dataUrl;
+            safeSetStorage(USER_KEY, JSON.stringify(currentUser));
+            renderUserProfile();
+            showToast('Profile DP updated');
+          } else {
+            signupDpPhoto = dataUrl;
+            var clearBtn = document.getElementById('clearSignupPhotoBtn');
+            if (clearBtn) clearBtn.style.display = 'inline-block';
+            updateSignupDpPreview();
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomDpPhoto(mode) {
+      if (mode === 'signup') {
+        signupDpPhoto = '';
+        var inp = document.getElementById('dpPhotoInput');
+        if (inp) inp.value = '';
+        var clearBtn = document.getElementById('clearSignupPhotoBtn');
+        if (clearBtn) clearBtn.style.display = 'none';
+        updateSignupDpPreview();
+      }
+    }
+
+    function getRegisteredAccounts() {
+      try {
+        var raw = safeGetStorage(ACCOUNTS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function saveRegisteredAccounts(accountsObj) {
+      safeSetStorage(ACCOUNTS_KEY, JSON.stringify(accountsObj));
+    }
+
+    function submitCreateAccount(e) {
+      e.preventDefault();
+      var mcIgn = document.getElementById('regMcIgn').value.trim();
+      var edition = document.getElementById('regMcEdition') ? document.getElementById('regMcEdition').value : 'Cracked';
+      var username = document.getElementById('regUsername').value.trim();
+      var password = document.getElementById('regPassword').value;
+
+      if (!mcIgn || !edition || !username || !password) return;
+
+      var normalizedUsername = username.toLowerCase();
+      var accounts = getRegisteredAccounts();
+
+      if (Object.prototype.hasOwnProperty.call(accounts, normalizedUsername)) {
+        var userInput = document.getElementById('regUsername');
+        if (userInput) {
+          userInput.focus();
+        }
+        showToast('Username "' + username + '" already taken! Choose another');
+        return;
+      }
+
+      var newAccount = {
+        id: 'acc_' + normalizedUsername.replace(/[^a-z0-9_]/g, '_'),
+        username: username,
+        mcIgn: mcIgn,
+        edition: edition,
+        dpColor: signupDpColor,
+        avatarUrl: signupDpPhoto || '',
+        meta: 'IGN: ' + mcIgn + ' • ' + edition
+      };
+
+      accounts[normalizedUsername] = newAccount;
+      saveRegisteredAccounts(accounts);
+      currentUser = newAccount;
+
+      safeSetStorage(USER_KEY, JSON.stringify(currentUser));
+
+      // Trigger browser / Google Password Manager save prompt when supported
+      try {
+        if (window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
+          var cred = new window.PasswordCredential({
+            id: username,
+            name: mcIgn + ' (' + edition + ')',
+            password: password
+          });
+          navigator.credentials.store(cred).catch(function () {});
+        }
+      } catch (err) {}
+
+      renderUserProfile();
+      closeDcModal();
+      showToast('Account created for ' + username);
     }
 
     function startDiscordOAuth() {
@@ -1256,24 +1761,6 @@
       var oauthUrl = 'https://discord.com/oauth2/authorize?client_id=' + DISCORD_CLIENT_ID +
         '&response_type=token&redirect_uri=' + redirectUri + '&scope=identify';
       window.location.href = oauthUrl;
-    }
-
-    function submitCustomDc(e) {
-      e.preventDefault();
-      var rawUser = document.getElementById('dcUsernameInput').value.trim().replace(/^@/, '');
-      var rawIgn = document.getElementById('dcIgnInput').value.trim();
-      if (!rawUser) return;
-
-      currentUser = {
-        id: 'u_' + rawUser.toLowerCase().replace(/[^a-z0-9_]/g, '_'),
-        username: rawUser,
-        avatarUrl: '',
-        meta: rawIgn ? ('Discord • IGN: ' + rawIgn) : 'Discord Profile Saved'
-      };
-      safeSetStorage(USER_KEY, JSON.stringify(currentUser));
-      renderUserProfile();
-      closeDcModal();
-      showToast('Signed in as ' + rawUser);
     }
 
     function signOutDc() {
