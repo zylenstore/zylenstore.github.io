@@ -1,1994 +1,1456 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZYLENSTORE — Minecraft Texture Packs &amp; Server Setups</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-main: #08070d;
-      --bg-card: #12101b;
-      --bg-box: #181524;
-      --border-soft: #27223a;
-      --border-purple: #7c3aed;
-      --purple-main: #7c3aed;
-      --purple-bright: #a78bfa;
-      --discord-blurple: #5865f2;
-      --discord-hover: #6d78f7;
-      --gold-1: #fde047;
-      --gold-2: #f59e0b;
-      --text-main: #f4f4f6;
-      --text-muted: #9ca3af;
-      --font-pixel: 'Silkscreen', monospace;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      font-family: var(--font-mono);
-      min-height: 100vh;
-      background-image:
-        radial-gradient(circle at 20% 8%, rgba(124, 58, 237, 0.24) 0%, transparent 48%),
-        radial-gradient(circle at 85% 45%, rgba(88, 101, 242, 0.14) 0%, transparent 45%);
-    }
-
-    .fire-banner {
-      background: linear-gradient(90deg, #2e1065, #6d28d9, #7c3aed, #6d28d9, #2e1065);
-      padding: 8px 12px;
-      text-align: center;
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      color: #fff;
-      letter-spacing: 0.05em;
-      border-bottom: 1px solid rgba(167, 139, 250, 0.35);
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(8, 7, 13, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 12px 14px;
-    }
-
-    .topbar-inner {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: #fff;
-      font-family: var(--font-pixel);
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .brand-bolt {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: rgba(124, 58, 237, 0.2);
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      color: var(--purple-bright);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .nav-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .profile-pill, .cart-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-box);
-      border: 1px solid var(--border-soft);
-      color: #fff;
-      padding: 8px 11px;
-      border-radius: 999px;
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      cursor: pointer;
-    }
-
-    .profile-pill:hover, .cart-pill:hover {
-      border-color: var(--purple-bright);
-    }
-
-    .dc-avatar-mini {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      object-fit: cover;
-      display: none;
-    }
-
-    .cart-badge {
-      background: var(--purple-main);
-      color: #fff;
-      border-radius: 999px;
-      padding: 2px 6px;
-      font-size: 10px;
-    }
-
-    .hamburger-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: var(--bg-box);
-      border: 1px solid var(--border-soft);
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .drawer-menu {
-      display: none;
-      width: 100%;
-      max-width: 1120px;
-      margin: 10px auto 0;
-      background: var(--bg-card);
-      border: 1px solid var(--border-purple);
-      border-radius: 18px;
-      padding: 12px;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .drawer-menu.open {
-      display: flex;
-    }
-
-    .ig-follow-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #6d28d9, #9333ea);
-      color: #fff;
-      text-decoration: none;
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 24px 16px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 26px;
-      align-items: start;
-    }
-
-    .card {
-      position: relative;
-      width: 100%;
-      min-width: 0;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 22px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-    }
-
-    @media (min-width: 820px) {
-      .fire-banner {
-        font-size: 12px;
-        padding: 9px 16px;
-      }
-
-      .topbar {
-        padding: 14px 24px;
-      }
-
-      .brand {
-        font-size: 16px;
-      }
-
-      .container {
-        padding: 32px 24px 72px;
-        gap: 28px;
-      }
-
-      .products-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px;
-      }
-
-      .card {
-        padding: 24px 24px;
-      }
-
-      .modal-card {
-        max-width: 480px;
-        padding: 24px;
-      }
-    }
-
-    @media (max-width: 420px) {
-      .topbar {
-        padding: 10px 10px;
-      }
-
-      .brand {
-        font-size: 12px;
-        gap: 6px;
-      }
-
-      .brand-bolt {
-        width: 28px;
-        height: 28px;
-      }
-
-      .nav-controls {
-        gap: 5px;
-      }
-
-      .profile-pill, .cart-pill {
-        padding: 7px 8px;
-        font-size: 9px;
-      }
-
-      .hamburger-btn {
-        width: 32px;
-        height: 32px;
-        font-size: 14px;
-      }
-
-      .container {
-        padding: 20px 12px 56px;
-        gap: 20px;
-      }
-
-      .card {
-        padding: 18px 14px;
-        border-radius: 20px;
-      }
-
-      .floating-logo {
-        width: 64px;
-        height: 64px;
-        top: -14px;
-        right: 12px;
-      }
-
-      .card-title {
-        font-size: 16px;
-        padding-right: 62px;
-      }
-
-      .price-now {
-        font-size: 26px;
-      }
-    }
-
-    .floating-logo {
-      position: absolute;
-      top: -18px;
-      right: 16px;
-      width: 78px;
-      height: 78px;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 2px solid var(--purple-bright);
-      background: #1b172b;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
-    }
-
-    .tag-pill {
-      display: inline-block;
-      background: rgba(124, 58, 237, 0.18);
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      color: var(--purple-bright);
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .card-title {
-      font-family: var(--font-pixel);
-      font-size: 20px;
-      line-height: 1.25;
-      color: #fff;
-      padding-right: 76px;
-      margin-bottom: 6px;
-    }
-
-    .card-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .price-line {
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .price-now {
-      font-family: var(--font-pixel);
-      font-size: 32px;
-      color: #fff;
-      font-weight: 700;
-    }
-
-    .price-old {
-      font-family: var(--font-pixel);
-      font-size: 14px;
-      color: #6b7280;
-      text-decoration: line-through;
-    }
-
-    .off-badge {
-      background: var(--purple-main);
-      color: #fff;
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      padding: 3px 7px;
-      border-radius: 6px;
-    }
-
-    .sub-box {
-      background: var(--bg-box);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-
-    .meta-label {
-      color: var(--text-muted);
-    }
-
-    .meta-val {
-      color: #fff;
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .gold-text {
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      color: #fde047;
-      text-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(167, 139, 250, 0.5);
-      background: linear-gradient(180deg, #7c3aed, #5b21b6);
-      color: #fff;
-      font-family: var(--font-pixel);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 6px;
-    }
-
-    .btn-discord {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: var(--discord-blurple);
-      color: #fff;
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
-    }
-
-    .btn-discord:hover {
-      background: var(--discord-hover);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-soft);
-      background: var(--bg-box);
-      color: #e5e7eb;
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 11px;
-      background: #09080f;
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 8px 0;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #6d28d9, #a78bfa, #f59e0b);
-      transition: width 0.5s ease;
-    }
-
-    .media-block {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-soft);
-    }
-
-    .media-block video {
-      width: 100%;
-      border-radius: 14px;
-      border: 1px solid var(--border-soft);
-      background: #000;
-      display: block;
-    }
-
-    .shot-card {
-      position: relative;
-      margin-top: 12px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border-soft);
-      cursor: pointer;
-    }
-
-    .shot-card img {
-      width: 100%;
-      height: 195px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .shot-label {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(8, 7, 13, 0.85);
-      border: 1px solid rgba(167, 139, 250, 0.45);
-      color: #fff;
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(0, 0, 0, 0.86);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-purple);
-      border-radius: 22px;
-      padding: 20px;
-      color: #fff;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-family: var(--font-pixel);
-      font-size: 12px;
-    }
-
-    .close-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      background: var(--bg-box);
-      border: 1px solid var(--border-soft);
-      color: #fff;
-      cursor: pointer;
-    }
-
-    .field-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #09080f;
-      border: 1px solid var(--border-soft);
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      margin-top: 6px;
-      margin-bottom: 12px;
-    }
-
-    .form-link-btn {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      width: 100%;
-      padding: 14px;
-      border-radius: 999px;
-      background: var(--purple-main);
-      color: #fff;
-      font-family: var(--font-pixel);
-      font-size: 12px;
-      font-weight: 700;
-      margin-top: 10px;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: #09080f;
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 14px;
-    }
-
-    .auth-tab-btn {
-      padding: 9px 10px;
-      border-radius: 9px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      cursor: pointer;
-    }
-
-    .auth-tab-btn.active {
-      background: var(--purple-main);
-      color: #fff;
-    }
-
-    .edition-toggle-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 8px 0 12px;
-    }
-
-    .edition-pill-btn {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #09080f;
-      border: 1px solid var(--border-soft);
-      color: var(--text-muted);
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .edition-pill-btn.active {
-      background: rgba(124, 58, 237, 0.24);
-      border-color: var(--purple-bright);
-      color: #fff;
-      box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.35);
-    }
-
-    .dp-swatches {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      margin: 8px 0 12px;
-    }
-
-    .dp-swatch {
-      height: 36px;
-      border-radius: 10px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-pixel);
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
-    }
-
-    .dp-swatch.selected {
-      border-color: #fff;
-      box-shadow: 0 0 0 2px var(--purple-bright);
-      transform: scale(1.05);
-    }
-
-    .dp-preview-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg-box);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .dp-avatar-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      border: 2px solid var(--purple-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-pixel);
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .dp-avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .nav-dp-badge {
-      width: 18px;
-      height: 18px;
-      border-radius: 999px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-pixel);
-      font-size: 9px;
-      font-weight: 700;
-      color: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .tracker-dp-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      border: 1px solid var(--purple-bright);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-pixel);
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .status-toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      background: #1a162b;
-      border: 1px solid var(--purple-bright);
-      color: #fff;
-      font-family: var(--font-pixel);
-      font-size: 10px;
-      padding: 10px 16px;
-      border-radius: 999px;
-      display: none;
-    }
-
-    .status-toast.show {
-      display: block;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ZYLENSTORE — Minecraft Texture Packs & Server Setups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+<style>
+:root {
+--bg-main: #08070d;
+--bg-card: #12101b;
+--bg-box: #181524;
+--border-soft: #27223a;
+--border-purple: #7c3aed;
+--purple-main: #7c3aed;
+--purple-bright: #a78bfa;
+--discord-blurple: #5865f2;
+--discord-hover: #6d78f7;
+--gold-1: #fde047;
+--gold-2: #f59e0b;
+--text-main: #f4f4f6;
+--text-muted: #9ca3af;
+--font-pixel: 'Silkscreen', monospace;
+--font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+-webkit-tap-highlight-color: transparent;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+background-color: var(--bg-main);
+color: var(--text-main);
+font-family: var(--font-mono);
+min-height: 100vh;
+background-image:
+radial-gradient(circle at 20% 8%, rgba(124, 58, 237, 0.24) 0%, transparent 48%),
+radial-gradient(circle at 85% 45%, rgba(88, 101, 242, 0.14) 0%, transparent 45%);
+}
+
+.fire-banner {
+background: linear-gradient(90deg, #2e1065, #6d28d9, #7c3aed, #6d28d9, #2e1065);
+padding: 8px 12px;
+text-align: center;
+font-family: var(--font-pixel);
+font-size: 11px;
+color: #fff;
+letter-spacing: 0.05em;
+border-bottom: 1px solid rgba(167, 139, 250, 0.35);
+}
+
+.topbar {
+position: sticky;
+top: 0;
+z-index: 40;
+background: rgba(8, 7, 13, 0.94);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--border-soft);
+padding: 12px 14px;
+}
+
+.topbar-inner {
+width: 100%;
+max-width: 1120px;
+margin: 0 auto;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 8px;
+text-decoration: none;
+color: #fff;
+font-family: var(--font-pixel);
+font-size: 14px;
+font-weight: 700;
+white-space: nowrap;
+}
+
+.brand-bolt {
+width: 32px;
+height: 32px;
+border-radius: 10px;
+background: rgba(124, 58, 237, 0.2);
+border: 1px solid rgba(167, 139, 250, 0.45);
+color: var(--purple-bright);
+display: inline-flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.nav-controls {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.profile-pill, .cart-pill {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: var(--bg-box);
+border: 1px solid var(--border-soft);
+color: #fff;
+padding: 8px 11px;
+border-radius: 999px;
+font-family: var(--font-pixel);
+font-size: 10px;
+cursor: pointer;
+}
+
+.profile-pill:hover, .cart-pill:hover {
+border-color: var(--purple-bright);
+}
+
+.dc-avatar-mini {
+width: 18px;
+height: 18px;
+border-radius: 999px;
+object-fit: cover;
+display: none;
+}
+
+.cart-badge {
+background: var(--purple-main);
+color: #fff;
+border-radius: 999px;
+padding: 2px 6px;
+font-size: 10px;
+}
+
+.hamburger-btn {
+width: 36px;
+height: 36px;
+border-radius: 999px;
+background: var(--bg-box);
+border: 1px solid var(--border-soft);
+color: #fff;
+font-size: 16px;
+cursor: pointer;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+}
+
+.drawer-menu {
+display: none;
+width: 100%;
+max-width: 1120px;
+margin: 10px auto 0;
+background: var(--bg-card);
+border: 1px solid var(--border-purple);
+border-radius: 18px;
+padding: 12px;
+flex-direction: column;
+gap: 8px;
+}
+
+.drawer-menu.open {
+display: flex;
+}
+
+.ig-follow-btn {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+width: 100%;
+padding: 12px;
+border-radius: 12px;
+background: linear-gradient(135deg, #6d28d9, #9333ea);
+color: #fff;
+text-decoration: none;
+font-family: var(--font-pixel);
+font-size: 11px;
+font-weight: 700;
+}
+
+.yt-follow-btn {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+width: 100%;
+padding: 12px;
+border-radius: 12px;
+background: linear-gradient(135deg, #b91c1c, #ef4444);
+border: 1px solid rgba(252, 165, 165, 0.45);
+color: #fff;
+text-decoration: none;
+font-family: var(--font-pixel);
+font-size: 11px;
+font-weight: 700;
+box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
+}
+
+.yt-follow-btn:hover {
+background: linear-gradient(135deg, #dc2626, #f87171);
+}
+
+.container {
+width: 100%;
+max-width: 1120px;
+margin: 0 auto;
+padding: 24px 16px 64px;
+display: flex;
+flex-direction: column;
+gap: 24px;
+}
+
+.products-grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: 26px;
+align-items: start;
+}
+
+.card {
+position: relative;
+width: 100%;
+min-width: 0;
+background: var(--bg-card);
+border: 1px solid var(--border-soft);
+border-radius: 24px;
+padding: 22px 20px;
+box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+}
+
+@media (min-width: 820px) {
+.fire-banner {
+font-size: 12px;
+padding: 9px 16px;
+}
+
+.topbar {
+padding: 14px 24px;
+}
+
+.brand {
+font-size: 16px;
+}
+
+.container {
+padding: 32px 24px 72px;
+gap: 28px;
+}
+
+.products-grid {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 24px;
+}
+
+.card {
+padding: 24px 24px;
+}
+
+.modal-card {
+max-width: 480px;
+padding: 24px;
+}
+}
+
+@media (max-width: 420px) {
+.topbar {
+padding: 10px 10px;
+}
+
+.brand {
+font-size: 12px;
+gap: 6px;
+}
+
+.brand-bolt {
+width: 28px;
+height: 28px;
+}
+
+.nav-controls {
+gap: 5px;
+}
+
+.profile-pill, .cart-pill {
+padding: 7px 8px;
+font-size: 9px;
+}
+
+.hamburger-btn {
+width: 32px;
+height: 32px;
+font-size: 14px;
+}
+
+.container {
+padding: 20px 12px 56px;
+gap: 20px;
+}
+
+.card {
+padding: 18px 14px;
+border-radius: 20px;
+}
+
+.floating-logo {
+width: 64px;
+height: 64px;
+top: -14px;
+right: 12px;
+}
+
+.card-title {
+font-size: 16px;
+padding-right: 62px;
+}
+
+.price-now {
+font-size: 26px;
+}
+}
+
+.floating-logo {
+position: absolute;
+top: -18px;
+right: 16px;
+width: 78px;
+height: 78px;
+border-radius: 18px;
+object-fit: cover;
+border: 2px solid var(--purple-bright);
+background: #1b172b;
+box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
+}
+
+.tag-pill {
+display: inline-block;
+background: rgba(124, 58, 237, 0.18);
+border: 1px solid rgba(167, 139, 250, 0.45);
+color: var(--purple-bright);
+font-family: var(--font-pixel);
+font-size: 10px;
+padding: 4px 10px;
+border-radius: 999px;
+margin-bottom: 10px;
+}
+
+.card-title {
+font-family: var(--font-pixel);
+font-size: 20px;
+line-height: 1.25;
+color: #fff;
+padding-right: 76px;
+margin-bottom: 6px;
+}
+
+.card-sub {
+font-size: 12px;
+color: var(--text-muted);
+margin-bottom: 16px;
+}
+
+.price-line {
+display: flex;
+align-items: baseline;
+flex-wrap: wrap;
+gap: 8px;
+margin-bottom: 16px;
+}
+
+.price-now {
+font-family: var(--font-pixel);
+font-size: 32px;
+color: #fff;
+font-weight: 700;
+}
+
+.price-old {
+font-family: var(--font-pixel);
+font-size: 14px;
+color: #6b7280;
+text-decoration: line-through;
+}
+
+.off-badge {
+background: var(--purple-main);
+color: #fff;
+font-family: var(--font-pixel);
+font-size: 10px;
+padding: 3px 7px;
+border-radius: 6px;
+}
+
+.sub-box {
+background: var(--bg-box);
+border: 1px solid var(--border-soft);
+border-radius: 16px;
+padding: 13px 14px;
+margin-bottom: 12px;
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 10px;
+margin-bottom: 16px;
+}
+
+.meta-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 10px;
+font-size: 12px;
+margin-bottom: 10px;
+}
+
+.meta-label {
+color: var(--text-muted);
+}
+
+.meta-val {
+color: #fff;
+font-weight: 600;
+text-align: right;
+}
+
+.gold-text {
+font-family: var(--font-pixel);
+font-size: 11px;
+color: #fde047;
+text-shadow: 0 0 8px rgba(245, 158, 11, 0.45);
+display: inline-flex;
+align-items: center;
+gap: 5px;
+}
+
+.btn-primary {
+width: 100%;
+padding: 15px 18px;
+border-radius: 999px;
+border: 1px solid rgba(167, 139, 250, 0.5);
+background: linear-gradient(180deg, #7c3aed, #5b21b6);
+color: #fff;
+font-family: var(--font-pixel);
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+margin-top: 6px;
+}
+
+.btn-discord {
+width: 100%;
+padding: 14px 16px;
+border-radius: 999px;
+border: 1px solid rgba(255, 255, 255, 0.2);
+background: var(--discord-blurple);
+color: #fff;
+font-family: var(--font-pixel);
+font-size: 11px;
+font-weight: 700;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
+}
+
+.btn-discord:hover {
+background: var(--discord-hover);
+}
+
+.btn-secondary {
+width: 100%;
+padding: 11px 14px;
+border-radius: 12px;
+border: 1px solid var(--border-soft);
+background: var(--bg-box);
+color: #e5e7eb;
+font-family: var(--font-pixel);
+font-size: 11px;
+cursor: pointer;
+margin-top: 8px;
+}
+
+.progress-track {
+width: 100%;
+height: 11px;
+background: #09080f;
+border: 1px solid var(--border-soft);
+border-radius: 999px;
+overflow: hidden;
+margin: 8px 0;
+}
+
+.progress-fill {
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, #6d28d9, #a78bfa, #f59e0b);
+transition: width 0.5s ease;
+}
+
+.media-block {
+margin-top: 18px;
+padding-top: 16px;
+border-top: 1px solid var(--border-soft);
+}
+
+.media-block video {
+width: 100%;
+border-radius: 14px;
+border: 1px solid var(--border-soft);
+background: #000;
+display: block;
+}
+
+.shot-card {
+position: relative;
+margin-top: 12px;
+border-radius: 14px;
+overflow: hidden;
+border: 1px solid var(--border-soft);
+cursor: pointer;
+}
+
+.shot-card img {
+width: 100%;
+height: 195px;
+object-fit: cover;
+display: block;
+}
+
+.shot-label {
+position: absolute;
+top: 10px;
+left: 10px;
+background: rgba(8, 7, 13, 0.85);
+border: 1px solid rgba(167, 139, 250, 0.45);
+color: #fff;
+font-family: var(--font-pixel);
+font-size: 10px;
+padding: 4px 8px;
+border-radius: 6px;
+}
+
+.modal-backdrop {
+display: none;
+position: fixed;
+inset: 0;
+z-index: 100;
+background: rgba(0, 0, 0, 0.86);
+align-items: center;
+justify-content: center;
+padding: 16px;
+overflow-y: auto;
+}
+
+.modal-backdrop.open {
+display: flex;
+}
+
+.modal-card {
+width: 100%;
+max-width: 430px;
+background: var(--bg-card);
+border: 1px solid var(--border-purple);
+border-radius: 22px;
+padding: 20px;
+color: #fff;
+}
+
+.modal-head {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 14px;
+font-family: var(--font-pixel);
+font-size: 12px;
+}
+
+.close-btn {
+width: 32px;
+height: 32px;
+border-radius: 999px;
+background: var(--bg-box);
+border: 1px solid var(--border-soft);
+color: #fff;
+cursor: pointer;
+}
+
+.field-input {
+width: 100%;
+padding: 10px 12px;
+border-radius: 10px;
+background: #09080f;
+border: 1px solid var(--border-soft);
+color: #fff;
+font-family: var(--font-mono);
+font-size: 12px;
+margin-top: 6px;
+margin-bottom: 12px;
+}
+
+.form-link-btn {
+display: block;
+text-align: center;
+text-decoration: none;
+width: 100%;
+padding: 14px;
+border-radius: 999px;
+background: var(--purple-main);
+color: #fff;
+font-family: var(--font-pixel);
+font-size: 12px;
+font-weight: 700;
+margin-top: 10px;
+}
+
+
+.auth-tabs {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 6px;
+background: #09080f;
+border: 1px solid var(--border-soft);
+border-radius: 12px;
+padding: 4px;
+margin-bottom: 14px;
+}
+
+.auth-tab-btn {
+padding: 9px 10px;
+border-radius: 9px;
+border: none;
+background: transparent;
+color: var(--text-muted);
+font-family: var(--font-pixel);
+font-size: 10px;
+cursor: pointer;
+}
+
+.auth-tab-btn.active {
+background: var(--purple-main);
+color: #fff;
+}
+
+.edition-toggle-row {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+margin: 8px 0 12px;
+}
+
+.edition-pill-btn {
+padding: 10px 12px;
+border-radius: 10px;
+background: #09080f;
+border: 1px solid var(--border-soft);
+color: var(--text-muted);
+font-family: var(--font-pixel);
+font-size: 10px;
+cursor: pointer;
+text-align: center;
+}
+
+.edition-pill-btn.active {
+background: rgba(124, 58, 237, 0.24);
+border-color: var(--purple-bright);
+color: #fff;
+box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.35);
+}
+
+.dp-swatches {
+display: grid;
+grid-template-columns: repeat(6, 1fr);
+gap: 8px;
+margin: 8px 0 12px;
+}
+
+.dp-swatch {
+height: 36px;
+border-radius: 10px;
+border: 2px solid transparent;
+cursor: pointer;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: var(--font-pixel);
+font-size: 11px;
+font-weight: 700;
+color: #fff;
+text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.dp-swatch.selected {
+border-color: #fff;
+box-shadow: 0 0 0 2px var(--purple-bright);
+transform: scale(1.05);
+}
+
+.dp-preview-row {
+display: flex;
+align-items: center;
+gap: 12px;
+background: var(--bg-box);
+border: 1px solid var(--border-soft);
+border-radius: 14px;
+padding: 10px 12px;
+margin-bottom: 12px;
+}
+
+.dp-avatar-circle {
+width: 48px;
+height: 48px;
+border-radius: 14px;
+border: 2px solid var(--purple-bright);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: var(--font-pixel);
+font-size: 18px;
+font-weight: 700;
+color: #fff;
+overflow: hidden;
+flex-shrink: 0;
+}
+
+.dp-avatar-circle img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+display: block;
+}
+
+.nav-dp-badge {
+width: 18px;
+height: 18px;
+border-radius: 999px;
+display: none;
+align-items: center;
+justify-content: center;
+font-family: var(--font-pixel);
+font-size: 9px;
+font-weight: 700;
+color: #fff;
+overflow: hidden;
+flex-shrink: 0;
+}
+
+.tracker-dp-badge {
+width: 40px;
+height: 40px;
+border-radius: 11px;
+border: 1px solid var(--purple-bright);
+display: none;
+align-items: center;
+justify-content: center;
+font-family: var(--font-pixel);
+font-size: 15px;
+font-weight: 700;
+color: #fff;
+overflow: hidden;
+flex-shrink: 0;
+}
+
+.status-toast {
+position: fixed;
+bottom: 18px;
+left: 50%;
+transform: translateX(-50%);
+z-index: 120;
+background: #1a162b;
+border: 1px solid var(--purple-bright);
+color: #fff;
+font-family: var(--font-pixel);
+font-size: 10px;
+padding: 10px 16px;
+border-radius: 999px;
+display: none;
+}
+
+.status-toast.show {
+display: block;
+}
+</style>
 </head>
 <body id="top">
 
-  <div class="fire-banner">
-    🔥 50% OFF SALE IS LIVE — LIMITED TIME LAUNCH OFFER! 🔥
-  </div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <span class="brand-bolt">⚡</span>
-        <span>ZYLEN<span style="color:#a78bfa;">STORE</span></span>
-      </a>
-
-      <div class="nav-controls">
-        <button type="button" class="profile-pill" onclick="openDcModal()">
-          <span id="navDpBadge" class="nav-dp-badge"></span>
-          <img id="navDcAvatar" class="dc-avatar-mini" src="" alt="DC" />
-          <span id="navDcIcon">🎮</span>
-          <span id="navProfileLabel">PROFILE</span>
-        </button>
-
-        <button type="button" class="cart-pill" onclick="openSelectedOrder()">
-          <span>🛒</span>
-          <span class="cart-badge" id="cartCount">0</span>
-        </button>
-
-        <button type="button" class="hamburger-btn" onclick="toggleMenuDrawer()" aria-label="Menu">=</button>
-      </div>
-    </div>
-
-    <div class="drawer-menu" id="drawerMenu">
-      <a
-        href="https://www.instagram.com/zylenstore.in?fqnt=dHdrM3Njd2Z4N3c="
-        target="_blank"
-        rel="noopener noreferrer"
-        class="ig-follow-btn"
-      >
-        <span>📷 FOLLOW US ON INSTAGRAM ↗</span>
-      </a>
-      <button type="button" class="btn-secondary" onclick="closeMenuDrawer(); openDcModal('discord');">
-        SIGN IN WITH DISCORD
-      </button>
-      <button type="button" class="btn-secondary" onclick="closeMenuDrawer(); openDcModal('signup');">
-        CREATE ACCOUNT (IGN / DP)
-      </button>
-    </div>
-  </header>
-
-  <main class="container">
-
-    <!-- Discord Profile & 4:00 PM Delivery Progress Box -->
-    <section class="card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
-        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-          <div id="trackerDpBadge" class="tracker-dp-badge"></div>
-          <img id="trackerDcAvatar" src="" alt="Avatar" style="display:none; width:40px; height:40px; border-radius:11px; border:1px solid #5865f2; object-fit:cover;" />
-          <div style="min-width:0;">
-            <div style="font-family:var(--font-pixel); font-size:12px; color:#fff;" id="trackerUserTitle">GUEST PLAYER</div>
-            <div style="font-size:11px; color:var(--text-muted); margin-top:3px;" id="trackerUserSub">Sign in with Discord or Create Account to save order status</div>
-          </div>
-        </div>
-        <button type="button" class="profile-pill" id="trackerSignInBtn" onclick="openDcModal()" style="background:#5865f2; border-color:#7983f5; flex-shrink:0;">
-          SIGN IN / UP
-        </button>
-      </div>
-
-      <div class="sub-box" style="margin-bottom:0; text-align:center; padding:16px 14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-          <span style="font-family:var(--font-pixel); font-size:10px; color:#c4b5fd;">4:00 PM DELIVERY DROP</span>
-          <span id="dateDisplay" style="font-size:11px; color:#a78bfa;">Loading date...</span>
-        </div>
-
-        <div id="hoursLeftText" style="font-family:var(--font-pixel); font-size:20px; line-height:1.25; color:#fde047; text-shadow:0 0 14px rgba(245, 158, 11, 0.45); margin:6px 0 10px;">
-          Calculating...
-        </div>
-
-        <p style="font-size:12px; color:#f4f4f6; line-height:1.5;" id="deliveryNoteText">
-          All orders you place will be received at 4:00 PM after Amazon Pay Gift Card code check.
-        </p>
-      </div>
-
-      <div id="savedOrdersBox" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-soft);">
-        <div style="font-family:var(--font-pixel); font-size:10px; color:#a78bfa; margin-bottom:8px;">
-          YOUR SAVED ORDER STATUS
-        </div>
-        <div id="savedOrdersList"></div>
-      </div>
-    </section>
-
-    <div class="products-grid">
-    <!-- Texture Pack Card + Video Directly Below Order Now -->
-    <section class="card" style="margin-top:8px;">
-      <img
-        src="https://i.ibb.co/kgwFS4y2/Screenshot-20261125-003154-Gallery.jpg"
-        alt="Aroxic PvP Aura Edition Logo"
-        class="floating-logo"
-      />
-
-      <span class="tag-pill">🔥 50% OFF ACTIVE</span>
-      <h1 class="card-title">AROXIC PVP AURA EDITION</h1>
-      <p class="card-sub">Every version supported &bull; Java &amp; Bedrock</p>
-
-      <div class="price-line">
-        <span style="font-size:16px; color:var(--text-muted);">₹</span>
-        <span class="price-now">85</span>
-        <span class="price-old">₹170</span>
-        <span class="off-badge">50% OFF</span>
-        <span style="font-size:11px; color:var(--text-muted); margin-left:auto;">One-time purchase</span>
-      </div>
-
-      <div class="sub-box">
-        <div style="font-family:var(--font-pixel); font-size:12px; color:#fff;">16X RESOLUTION</div>
-        <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">FPS BOOST + PVP OPTIMIZED</div>
-      </div>
-
-      <div class="grid-2">
-        <div class="sub-box" style="margin-bottom:0;">
-          <div style="font-size:10px; color:var(--text-muted);">TEXTURES</div>
-          <div style="font-size:12px; font-weight:700; color:#fff; margin-top:4px;">1000+ Custom Items</div>
-        </div>
-        <div class="sub-box" style="margin-bottom:0;">
-          <div style="font-size:10px; color:var(--text-muted);">FILE SIZE</div>
-          <div style="font-size:12px; font-weight:700; color:#fff; margin-top:4px;">16.46 MB</div>
-        </div>
-      </div>
-
-      <div class="meta-row">
-        <span class="meta-label">Version Support</span>
-        <span class="meta-val">Every Version (1.8 - 1.21+)</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-label">PvP Optimization</span>
-        <span class="meta-val">Low Fire, Short Swords &amp; UI</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-label">Benefit</span>
-        <span class="gold-text">👑 Lifetime license</span>
-      </div>
-
-      <button type="button" class="btn-primary" onclick="orderItem('pack')">• ORDER NOW</button>
-      <div style="display:flex; gap:8px; margin-top:8px;">
-        <button type="button" class="btn-secondary" style="margin-top:0; flex:1;" onclick="addItemCart('pack')">[ + Add Pack to Cart ]</button>
-        <button type="button" class="btn-secondary" style="margin-top:0; width:auto; padding:11px 14px; border-color:rgba(248,113,113,0.45); color:#fca5a5;" onclick="removeItemCart('pack')" title="Remove Pack from Cart">✕ Remove</button>
-      </div>
-
-      <div class="media-block">
-        <div style="font-family:var(--font-pixel); font-size:11px; color:#fff; margin-bottom:10px;">
-          OFFICIAL PACK SHOWCASE VIDEO
-        </div>
-        <video
-          src="https://files.catbox.moe/b1blzy.mp4"
-          poster="https://i.ibb.co/kgwFS4y2/Screenshot-20261125-003154-Gallery.jpg"
-          controls
-          playsinline
-          preload="metadata"
-        ></video>
-      </div>
-    </section>
-
-    <!-- RyzenMC Server Setup Card + 3 Photos Directly Below Order Now -->
-    <section class="card" style="margin-top:8px;">
-      <img
-        src="https://i.ibb.co/fYMpC0bC/IMG-6b26fce6-1d7e-4c93-8f4a-954a4df7bae8-1.jpg"
-        alt="RyzenMC Server Setup Logo"
-        class="floating-logo"
-      />
-
-      <span class="tag-pill">⚔️ PRIVATE PVP SERVER SETUP</span>
-      <h2 class="card-title">RYZENMC SERVER SETUP</h2>
-      <p class="card-sub">Private PvP server &bull; Large lag-free city map to PvP &amp; explore</p>
-
-      <div class="price-line">
-        <span style="font-size:16px; color:var(--text-muted);">₹</span>
-        <span class="price-now">135</span>
-        <span class="price-old">₹270</span>
-        <span class="off-badge">50% OFF</span>
-        <span style="font-size:11px; color:var(--text-muted); margin-left:auto;">One-time purchase</span>
-      </div>
-
-      <div class="sub-box">
-        <div style="font-family:var(--font-pixel); font-size:12px; color:#fff;">LARGE LAG-FREE CITY MAP</div>
-        <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">BUILT FOR PRIVATE PVP &amp; EXPLORATION</div>
-      </div>
-
-      <div class="grid-2">
-        <div class="sub-box" style="margin-bottom:0;">
-          <div style="font-size:10px; color:var(--text-muted);">SERVER MODE</div>
-          <div style="font-size:12px; font-weight:700; color:#fff; margin-top:4px;">Private PvP</div>
-        </div>
-        <div class="sub-box" style="margin-bottom:0;">
-          <div style="font-size:10px; color:var(--text-muted);">PERFORMANCE</div>
-          <div style="font-size:12px; font-weight:700; color:#fff; margin-top:4px;">Lag-Free City</div>
-        </div>
-      </div>
-
-      <div class="meta-row">
-        <span class="meta-label">Map Area</span>
-        <span class="meta-val">Large City to PvP &amp; Explore</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-label">Server Type</span>
-        <span class="meta-val">Private Server Setup</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-label">Benefit</span>
-        <span class="gold-text">👑 Lifetime license</span>
-      </div>
-
-      <button type="button" class="btn-primary" onclick="orderItem('server')">• ORDER NOW</button>
-      <div style="display:flex; gap:8px; margin-top:8px;">
-        <button type="button" class="btn-secondary" style="margin-top:0; flex:1;" onclick="addItemCart('server')">[ + Add Setup to Cart ]</button>
-        <button type="button" class="btn-secondary" style="margin-top:0; width:auto; padding:11px 14px; border-color:rgba(248,113,113,0.45); color:#fca5a5;" onclick="removeItemCart('server')" title="Remove Setup from Cart">✕ Remove</button>
-      </div>
-
-      <div class="media-block">
-        <div style="font-family:var(--font-pixel); font-size:11px; color:#fff; margin-bottom:6px;">
-          RYZENMC SERVER SETUP SHOWCASE
-        </div>
-        <p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
-          Tap any photo to open full screen.
-        </p>
-
-        <div class="shot-card" onclick="openPhotoModal('https://i.ibb.co/YB9t5tY0/2026-12-10-15-50-31.png', 'RyzenMC City Spawn #1')">
-          <img src="https://i.ibb.co/YB9t5tY0/2026-12-10-15-50-31.png" alt="RyzenMC Showcase 1" />
-          <span class="shot-label">#1 CITY VIEW</span>
-        </div>
-
-        <div class="shot-card" onclick="openPhotoModal('https://i.ibb.co/8nVwvPkC/2026-12-11-15-28-18.png', 'RyzenMC PvP City Streets #2')">
-          <img src="https://i.ibb.co/8nVwvPkC/2026-12-11-15-28-18.png" alt="RyzenMC Showcase 2" />
-          <span class="shot-label">#2 PVP ARENA &amp; STREETS</span>
-        </div>
-
-        <div class="shot-card" onclick="openPhotoModal('https://i.ibb.co/RpCG3p3W/2026-12-10-15-51-54.png', 'RyzenMC Lag-Free Exploration #3')">
-          <img src="https://i.ibb.co/RpCG3p3W/2026-12-10-15-51-54.png" alt="RyzenMC Showcase 3" />
-          <span class="shot-label">#3 LAG-FREE EXPLORATION</span>
-        </div>
-      </div>
-    </section>
-
-    </div>
-
-    <div style="text-align:center;">
-      <button type="button" class="profile-pill" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" style="padding:10px 18px; font-size:11px;">
-        ↑ Back to top
-      </button>
-    </div>
-
-  </main>
-
-  <!-- Account & Discord Sign-In Modal -->
-  <div class="modal-backdrop" id="dcModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <span id="accountModalTitle">ACCOUNT &amp; SIGN IN</span>
-        <button type="button" class="close-btn" onclick="closeDcModal()">✕</button>
-      </div>
-
-      <div id="dcSignInFormBox">
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab-btn active" id="tabBtnDiscord" onclick="switchAuthTab('discord')">
-            DISCORD LOGIN
-          </button>
-          <button type="button" class="auth-tab-btn" id="tabBtnSignup" onclick="switchAuthTab('signup')">
-            CREATE ACCOUNT
-          </button>
-        </div>
-
-        <div id="authPaneDiscord">
-          <p style="font-size:11px; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
-            Continue with Discord to authorize your account (App ID: <strong style="color:#c4b5fd;">1581672064140443822</strong>) and save your order status:
-          </p>
-
-          <button type="button" class="btn-discord" onclick="startDiscordOAuth()">
-            <span>CONTINUE WITH DISCORD</span>
-          </button>
-
-          <button type="button" class="btn-secondary" onclick="switchAuthTab('signup')" style="margin-top:12px;">
-            OR CREATE ACCOUNT WITH MINECRAFT IGN &amp; DP →
-          </button>
-        </div>
-
-        <form id="authPaneSignup" name="zylenSignupForm" action="#signup" method="post" autocomplete="on" style="display:none;" onsubmit="submitCreateAccount(event)">
-          <div class="dp-preview-row">
-            <div class="dp-avatar-circle" id="signupDpPreview" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);">
-              Z
-            </div>
-            <div style="flex:1; min-width:0;">
-              <div style="font-family:var(--font-pixel); font-size:10px; color:#fff; margin-bottom:4px;">
-                SET PROFILE DP
-              </div>
-              <div style="font-size:10px; color:var(--text-muted); margin-bottom:6px;">
-                Pick 1 of 6 DP colors or upload photo
-              </div>
-              <label style="display:inline-block; padding:5px 9px; border-radius:8px; background:#231e36; border:1px solid var(--border-purple); color:#c4b5fd; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
-                📷 UPLOAD DP PHOTO
-                <input type="file" id="dpPhotoInput" accept="image/*" style="display:none;" onchange="handleDpFileUpload(event, 'signup')" />
-              </label>
-              <button type="button" id="clearSignupPhotoBtn" onclick="clearCustomDpPhoto('signup')" style="display:none; margin-left:4px; padding:5px 8px; border-radius:8px; background:transparent; border:1px solid rgba(248,113,113,0.45); color:#fca5a5; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
-                ✕
-              </button>
-            </div>
-          </div>
-
-          <div style="font-family:var(--font-pixel); font-size:9px; color:#c4b5fd;">CHOOSE DP COLOR (6 COLORS)</div>
-          <div class="dp-swatches" id="signupColorSwatches">
-            <button type="button" class="dp-swatch selected" data-color="linear-gradient(135deg,#7c3aed,#4c1d95)" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);" onclick="selectDpColor(this, 'signup')" title="Royal Purple">1</button>
-            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#dc2626,#7f1d1d)" style="background:linear-gradient(135deg,#dc2626,#7f1d1d);" onclick="selectDpColor(this, 'signup')" title="Crimson Red">2</button>
-            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#0284c7,#0c4a6e)" style="background:linear-gradient(135deg,#0284c7,#0c4a6e);" onclick="selectDpColor(this, 'signup')" title="Electric Blue">3</button>
-            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#059669,#064e3b)" style="background:linear-gradient(135deg,#059669,#064e3b);" onclick="selectDpColor(this, 'signup')" title="Emerald Green">4</button>
-            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#f59e0b,#92400e)" style="background:linear-gradient(135deg,#f59e0b,#92400e);" onclick="selectDpColor(this, 'signup')" title="Golden Amber">5</button>
-            <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#db2777,#831843)" style="background:linear-gradient(135deg,#db2777,#831843);" onclick="selectDpColor(this, 'signup')" title="Neon Pink">6</button>
-          </div>
-
-          <label for="regMcIgn" style="font-size:11px; color:#e5e7eb;">Minecraft IGN</label>
-          <input type="text" id="regMcIgn" name="nickname" autocomplete="nickname" autocapitalize="none" spellcheck="false" class="field-input" placeholder="e.g. Aroxic" required oninput="updateSignupDpPreview()" />
-
-          <div style="font-size:11px; color:#e5e7eb;">Edition</div>
-          <input type="hidden" id="regMcEdition" value="Cracked" />
-          <div class="edition-toggle-row" id="mcEditionButtons">
-            <button type="button" class="edition-pill-btn active" data-edition="Cracked" onclick="selectMcEdition(this)">
-              CRACKED
-            </button>
-            <button type="button" class="edition-pill-btn" data-edition="Premium" onclick="selectMcEdition(this)">
-              PREMIUM
-            </button>
-          </div>
-
-          <label for="regUsername" style="font-size:11px; color:#e5e7eb;">Username</label>
-          <input type="text" id="regUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" class="field-input" placeholder="Enter your username" required oninput="updateSignupDpPreview()" />
-
-          <label for="regPassword" style="font-size:11px; color:#e5e7eb;">Password</label>
-          <div style="position:relative; margin-top:6px; margin-bottom:12px;">
-            <input
-              type="password"
-              id="regPassword"
-              name="new-password"
-              autocomplete="new-password"
-              passwordrules="minlength: 12; required: lower; required: upper; required: digit; required: [-];"
-              class="field-input"
-              style="margin-top:0; margin-bottom:0; padding-right:42px;"
-              placeholder="Tap to use Google Suggest Password"
-              minlength="6"
-              required
-              onfocus="triggerPasswordSuggestHint()"
-            />
-            <button
-              type="button"
-              onclick="toggleRegPasswordVisibility()"
-              id="togglePwdEyeBtn"
-              aria-label="Show or hide password"
-              style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#a78bfa; font-size:13px; cursor:pointer; padding:4px;"
-            >
-              👁
-            </button>
-          </div>
-
-          <button type="submit" class="btn-primary">CREATE ACCOUNT &amp; SAVE DP</button>
-        </form>
-      </div>
-
-      <div id="dcLoggedInBox" style="display:none;">
-        <div class="dp-preview-row">
-          <div class="dp-avatar-circle" id="activeDpPreview" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);">
-            Z
-          </div>
-          <div style="flex:1; min-width:0;">
-            <div style="font-family:var(--font-pixel); font-size:12px; color:#fff;" id="activeDcName">-</div>
-            <div style="font-size:11px; color:var(--text-muted); margin-top:4px; word-break:break-word;" id="activeDcMeta">-</div>
-            <div style="margin-top:6px;">
-              <label style="display:inline-block; padding:5px 9px; border-radius:8px; background:#231e36; border:1px solid var(--border-purple); color:#c4b5fd; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
-                📷 CHANGE DP PHOTO
-                <input type="file" accept="image/*" style="display:none;" onchange="handleDpFileUpload(event, 'active')" />
-              </label>
-            </div>
-          </div>
-        </div>
-
-        <div style="font-family:var(--font-pixel); font-size:9px; color:#c4b5fd;">CHANGE DP COLOR (6 COLORS)</div>
-        <div class="dp-swatches" id="activeColorSwatches">
-          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#7c3aed,#4c1d95)" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);" onclick="selectDpColor(this, 'active')" title="Royal Purple">1</button>
-          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#dc2626,#7f1d1d)" style="background:linear-gradient(135deg,#dc2626,#7f1d1d);" onclick="selectDpColor(this, 'active')" title="Crimson Red">2</button>
-          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#0284c7,#0c4a6e)" style="background:linear-gradient(135deg,#0284c7,#0c4a6e);" onclick="selectDpColor(this, 'active')" title="Electric Blue">3</button>
-          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#059669,#064e3b)" style="background:linear-gradient(135deg,#059669,#064e3b);" onclick="selectDpColor(this, 'active')" title="Emerald Green">4</button>
-          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#f59e0b,#92400e)" style="background:linear-gradient(135deg,#f59e0b,#92400e);" onclick="selectDpColor(this, 'active')" title="Golden Amber">5</button>
-          <button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#db2777,#831843)" style="background:linear-gradient(135deg,#db2777,#831843);" onclick="selectDpColor(this, 'active')" title="Neon Pink">6</button>
-        </div>
-
-        <button type="button" class="btn-secondary" onclick="signOutDc()">SWITCH / SIGN OUT ACCOUNT</button>
-        <button type="button" class="btn-primary" onclick="closeDcModal()">DONE</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Order Verification Modal (4:00 PM Delivery + Google Form) -->
-  <div class="modal-backdrop" id="orderModal">
-    <div class="modal-card">
-      <div class="modal-head">
-        <span>4:00 PM GIFT CARD CHECKOUT</span>
-        <button type="button" class="close-btn" onclick="closeOrderModal()">✕</button>
-      </div>
-      <div style="font-size:10px; color:var(--text-muted); margin:-8px 0 12px; text-align:center;">
-        Swipe right-to-left to return to main page
-      </div>
-
-      <div id="orderStepBox">
-        <div class="sub-box">
-          <div style="font-family:var(--font-pixel); font-size:11px; color:#fff;" id="checkoutItemName">-</div>
-          <div style="font-family:var(--font-pixel); font-size:14px; color:#a78bfa; margin-top:5px;" id="checkoutItemPrice">-</div>
-          <div style="font-size:11px; color:#fde047; margin-top:6px;" id="checkoutEtaText">Delivery at 4:00 PM</div>
-        </div>
-
-        <div style="font-size:11px; color:#e5e7eb; line-height:1.55; margin-bottom:10px;">
-          <div>1. Buy an Amazon Pay Gift Card for the amount above.</div>
-
-          <button
-            type="button"
-            onclick="toggleGiftCardGuide()"
-            style="width:100%; margin:8px 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(74, 222, 128, 0.55); background:rgba(20, 83, 45, 0.45); color:#4ade80; font-family:var(--font-pixel); font-size:10px; font-weight:700; cursor:pointer; text-align:left;"
-          >
-            HOW TO BUY A GIFT CARD ▾
-          </button>
-
-          <div id="giftCardGuideBox" style="display:none; background:#101815; border:1px solid rgba(74, 222, 128, 0.35); border-radius:12px; padding:11px; margin-bottom:10px;">
-            <a
-              href="https://www.amazon.in/dp/B018TV95KW"
-              target="_blank"
-              rel="noopener noreferrer"
-              style="display:block; text-align:center; text-decoration:none; width:100%; padding:10px 12px; border-radius:8px; background:#16a34a; color:#fff; font-family:var(--font-pixel); font-size:10px; font-weight:700; margin-bottom:10px;"
-            >
-              PURCHASE AMAZON GIFT CARD ↗
-            </a>
-            <div style="font-size:11px; color:#dcfce7; margin-bottom:8px; line-height:1.45;">
-              Fill details like this when buying the gift card:
-            </div>
-            <img
-              id="giftCardGuideImg"
-              src="https://i.ibb.co/hJd44vMg/Screenshot-20261213-190039-Chrome.jpg"
-              alt="Gift Card Filling Details Guide"
-              onclick="openPhotoModal(this.src, document.getElementById('giftCardGuideCaption').textContent)"
-              style="width:100%; border-radius:10px; border:1px solid rgba(74, 222, 128, 0.35); display:block; cursor:pointer;"
-            />
-            <div id="giftCardGuideCaption" style="font-size:10px; color:#86efac; margin-top:6px; text-align:center;">
-              Texture Pack Gift Card Details Guide
-            </div>
-          </div>
-
-          <div>2. Open the form below and submit your Discord username, IGN, and Gift Card code.</div>
-          <div>3. You will receive your order at <strong>4:00 PM</strong> after code check.</div>
-        </div>
-
-        <button type="button" class="btn-secondary" onclick="copyOrderSummary()">📋 Copy Order Summary</button>
-
-        <a
-          href="https://forms.gle/PBrPSpBsnjinANk78"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="form-link-btn"
-        >
-          OPEN VERIFICATION FORM ↗
-        </a>
-
-        <button type="button" class="btn-secondary" onclick="confirmFormSubmitted()">
-          ✓ I Submitted Form (Save Status)
-        </button>
-      </div>
-
-      <div id="orderConfirmedBox" style="display:none;">
-        <div class="sub-box">
-          <div style="font-family:var(--font-pixel); font-size:11px; color:#a78bfa;">STATUS SAVED</div>
-          <div style="font-size:12px; color:#fff; margin-top:6px; line-height:1.5;" id="confirmedDetailText">
-            Awaiting manual verification for 4:00 PM delivery.
-          </div>
-        </div>
-        <button type="button" class="btn-primary" onclick="closeOrderModal()">DONE</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Photo Lightbox Modal -->
-  <div class="modal-backdrop" id="photoModal" onclick="closePhotoModal()">
-    <div class="modal-card" style="max-width:520px;" onclick="event.stopPropagation()">
-      <div class="modal-head">
-        <span id="photoCaption">Screenshot</span>
-        <button type="button" class="close-btn" onclick="closePhotoModal()">✕</button>
-      </div>
-      <img id="photoFullImg" src="" alt="Full Screenshot" style="width:100%; border-radius:12px; display:block;" />
-    </div>
-  </div>
-
-  <div class="status-toast" id="toast">Updated</div>
-
-  <script>
-    // Your Discord Developer Portal Application ID
-    var DISCORD_CLIENT_ID = '1581672064140443822';
-
-    var ITEMS = {
-      pack: {
-        id: 'pack',
-        name: 'Aroxic PvP Aura Edition (16x Pack)',
-        price: 85,
-        oldPrice: 170
-      },
-      server: {
-        id: 'server',
-        name: 'RyzenMC Server Setup (Private PvP City Map)',
-        price: 135,
-        oldPrice: 270
-      }
-    };
-
-    var USER_KEY = 'zylen_dc_user_v4';
-    var ACCOUNTS_KEY = 'zylen_registered_accounts_v1';
-    var ORDERS_PREFIX = 'zylen_dc_orders_v4_';
-
-    var DP_COLORS = [
-      'linear-gradient(135deg,#7c3aed,#4c1d95)',
-      'linear-gradient(135deg,#dc2626,#7f1d1d)',
-      'linear-gradient(135deg,#0284c7,#0c4a6e)',
-      'linear-gradient(135deg,#059669,#064e3b)',
-      'linear-gradient(135deg,#f59e0b,#92400e)',
-      'linear-gradient(135deg,#db2777,#831843)'
-    ];
-
-    var currentUser = null;
-    var selectedItem = ITEMS.pack;
-    var cartItems = {};
-    var cartCount = 0;
-    var signupDpColor = DP_COLORS[0];
-    var signupDpPhoto = '';
-
-    function syncCartBadge() {
-      var total = 0;
-      for (var k in cartItems) {
-        if (Object.prototype.hasOwnProperty.call(cartItems, k)) {
-          total += cartItems[k];
-        }
-      }
-      cartCount = total;
-      document.getElementById('cartCount').textContent = String(cartCount);
-    }
-
-    function safeGetStorage(key) {
-      try {
-        return window.localStorage ? window.localStorage.getItem(key) : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function safeSetStorage(key, val) {
-      try {
-        if (window.localStorage) {
-          window.localStorage.setItem(key, val);
-        }
-      } catch (e) {}
-    }
-
-    function safeRemoveStorage(key) {
-      try {
-        if (window.localStorage) {
-          window.localStorage.removeItem(key);
-        }
-      } catch (e) {}
-    }
-
-    function showToast(msg) {
-      var toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(window.__zylenToastTimer);
-      window.__zylenToastTimer = setTimeout(function () {
-        toast.classList.remove('show');
-      }, 2600);
-    }
-
-    function getDeliveryStats() {
-      var now = new Date();
-      var target = new Date(now);
-      target.setHours(16, 0, 0, 0);
-
-      var dayLabel = 'Today';
-      if (now >= target) {
-        target.setDate(target.getDate() + 1);
-        dayLabel = 'Tomorrow';
-      }
-
-      var prev4pm = new Date(target);
-      prev4pm.setDate(prev4pm.getDate() - 1);
-
-      var totalMs = 24 * 60 * 60 * 1000;
-      var elapsedMs = Math.max(0, Math.min(totalMs, now - prev4pm));
-      var diffMs = Math.max(0, target - now);
-
-      var pct = Math.min(99, Math.max(5, Math.round((elapsedMs / totalMs) * 100)));
-      var hours = Math.floor(diffMs / (1000 * 60 * 60));
-      var mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-      var secs = Math.floor((diffMs % (1000 * 60)) / 1000);
-
-      var dateStr = now.toDateString();
-      var etaText = hours + 'h ' + mins + 'm ' + secs + 's left';
-
-      return {
-        dateStr: dateStr,
-        dayLabel: dayLabel,
-        pct: pct,
-        etaText: etaText
-      };
-    }
-
-    function refreshDeliveryUI() {
-      var stats = getDeliveryStats();
-      document.getElementById('dateDisplay').textContent = stats.dateStr;
-      document.getElementById('hoursLeftText').textContent = stats.etaText.toUpperCase();
-      document.getElementById('deliveryNoteText').textContent =
-        'All orders you place will be received at 4:00 PM ' + stats.dayLabel + ' after Amazon Pay Gift Card code check.';
-    }
-
-    function getUserOrders(userId) {
-      if (!userId) return [];
-      try {
-        var raw = safeGetStorage(ORDERS_PREFIX + userId);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveUserOrder(userId, entry) {
-      if (!userId) return;
-      var list = getUserOrders(userId);
-      list.unshift(entry);
-      safeSetStorage(ORDERS_PREFIX + userId, JSON.stringify(list));
-    }
-
-    function getInitialLetter(name) {
-      var clean = (name || 'Z').trim();
-      return clean ? clean.charAt(0).toUpperCase() : 'Z';
-    }
-
-    function renderDpElement(el, user, isFlex) {
-      if (!el || !user) return;
-      var color = user.dpColor || DP_COLORS[0];
-      if (user.avatarUrl) {
-        el.style.background = color;
-        el.innerHTML = '<img src="' + user.avatarUrl + '" alt="DP" style="width:100%;height:100%;object-fit:cover;display:block;" />';
-      } else {
-        el.style.background = color;
-        el.textContent = getInitialLetter(user.username);
-      }
-      el.style.display = isFlex ? 'flex' : 'inline-flex';
-    }
-
-    function renderUserProfile() {
-      var navLabel = document.getElementById('navProfileLabel');
-      var navAvatar = document.getElementById('navDcAvatar');
-      var navDpBadge = document.getElementById('navDpBadge');
-      var navIcon = document.getElementById('navDcIcon');
-      var trackerAvatar = document.getElementById('trackerDcAvatar');
-      var trackerDpBadge = document.getElementById('trackerDpBadge');
-      var userTitle = document.getElementById('trackerUserTitle');
-      var userSub = document.getElementById('trackerUserSub');
-      var signInBtn = document.getElementById('trackerSignInBtn');
-      var ordersBox = document.getElementById('savedOrdersBox');
-      var ordersList = document.getElementById('savedOrdersList');
-      var formBox = document.getElementById('dcSignInFormBox');
-      var loggedBox = document.getElementById('dcLoggedInBox');
-
-      if (!currentUser) {
-        navLabel.textContent = 'PROFILE';
-        navAvatar.style.display = 'none';
-        navDpBadge.style.display = 'none';
-        navIcon.style.display = 'inline';
-        trackerAvatar.style.display = 'none';
-        trackerDpBadge.style.display = 'none';
-        userTitle.textContent = 'GUEST PLAYER';
-        userSub.textContent = 'Sign in with Discord or Create Account to save order status';
-        signInBtn.textContent = 'SIGN IN / UP';
-        ordersBox.style.display = 'none';
-        formBox.style.display = 'block';
-        loggedBox.style.display = 'none';
-        return;
-      }
-
-      navLabel.textContent = currentUser.username;
-      navIcon.style.display = 'none';
-      navAvatar.style.display = 'none';
-      trackerAvatar.style.display = 'none';
-
-      renderDpElement(navDpBadge, currentUser, false);
-      renderDpElement(trackerDpBadge, currentUser, true);
-      renderDpElement(document.getElementById('activeDpPreview'), currentUser, true);
-
-      userTitle.textContent = currentUser.username;
-      userSub.textContent = currentUser.meta;
-      signInBtn.textContent = 'ACCOUNT';
-
-      formBox.style.display = 'none';
-      loggedBox.style.display = 'block';
-      document.getElementById('activeDcName').textContent = currentUser.username;
-      document.getElementById('activeDcMeta').textContent = currentUser.meta;
-
-      var activeSwatches = document.querySelectorAll('#activeColorSwatches .dp-swatch');
-      var curColor = currentUser.dpColor || DP_COLORS[0];
-      for (var s = 0; s < activeSwatches.length; s++) {
-        if (activeSwatches[s].getAttribute('data-color') === curColor) {
-          activeSwatches[s].classList.add('selected');
-        } else {
-          activeSwatches[s].classList.remove('selected');
-        }
-      }
-
-      var orders = getUserOrders(currentUser.id);
-      ordersBox.style.display = 'block';
-      if (orders.length === 0) {
-        ordersList.innerHTML = '<div style="font-size:11px; color:var(--text-muted);">No orders saved yet for ' + currentUser.username + '.</div>';
-      } else {
-        var html = '';
-        for (var i = 0; i < orders.length; i++) {
-          var o = orders[i];
-          html += '<div class="sub-box" style="margin-bottom:8px; padding:10px 12px;">' +
-            '<div style="font-family:var(--font-pixel); font-size:10px; color:#fff;">#' + o.code + ' • ' + o.itemName + '</div>' +
-            '<div style="font-size:11px; color:#fde047; margin-top:4px;">Status: Awaiting Verification • Drop: ' + o.eta + '</div>' +
-            '</div>';
-        }
-        ordersList.innerHTML = html;
-      }
-    }
-
-    function checkDiscordHashCallback() {
-      if (window.location.hash && window.location.hash.indexOf('access_token=') !== -1) {
-        var params = new URLSearchParams(window.location.hash.substring(1));
-        var token = params.get('access_token');
-        if (token) {
-          fetch('https://discord.com/api/users/@me', {
-            headers: { Authorization: 'Bearer ' + token }
-          })
-            .then(function (res) { return res.json(); })
-            .then(function (dcUser) {
-              if (dcUser && dcUser.id) {
-                var avatarUrl = dcUser.avatar
-                  ? ('https://cdn.discordapp.com/avatars/' + dcUser.id + '/' + dcUser.avatar + '.png')
-                  : '';
-                currentUser = {
-                  id: 'dc_' + dcUser.id,
-                  username: dcUser.global_name || dcUser.username,
-                  avatarUrl: avatarUrl,
-                  meta: 'Discord OAuth2 Verified (@' + dcUser.username + ')'
-                };
-                safeSetStorage(USER_KEY, JSON.stringify(currentUser));
-                if (window.history && window.history.replaceState) {
-                  window.history.replaceState(null, '', window.location.pathname + window.location.search);
-                }
-                renderUserProfile();
-                showToast('Signed in with Discord as ' + currentUser.username);
-              }
-            })
-            .catch(function () {
-              showToast('Could not fetch Discord profile');
-            });
-        }
-      }
-    }
-
-    function loadUserFromStorage() {
-      try {
-        var raw = safeGetStorage(USER_KEY);
-        currentUser = raw ? JSON.parse(raw) : null;
-      } catch (e) {
-        currentUser = null;
-      }
-      renderUserProfile();
-      checkDiscordHashCallback();
-    }
-
-    function switchAuthTab(tab) {
-      var discordPane = document.getElementById('authPaneDiscord');
-      var signupPane = document.getElementById('authPaneSignup');
-      var btnDiscord = document.getElementById('tabBtnDiscord');
-      var btnSignup = document.getElementById('tabBtnSignup');
-
-      if (tab === 'signup') {
-        discordPane.style.display = 'none';
-        signupPane.style.display = 'block';
-        btnDiscord.classList.remove('active');
-        btnSignup.classList.add('active');
-        updateSignupDpPreview();
-      } else {
-        discordPane.style.display = 'block';
-        signupPane.style.display = 'none';
-        btnDiscord.classList.add('active');
-        btnSignup.classList.remove('active');
-      }
-    }
-
-    function openDcModal(defaultTab) {
-      renderUserProfile();
-      if (!currentUser && defaultTab) {
-        switchAuthTab(defaultTab);
-      }
-      document.getElementById('dcModal').classList.add('open');
-    }
-
-    function closeDcModal() {
-      document.getElementById('dcModal').classList.remove('open');
-    }
-
-    function selectMcEdition(btn) {
-      if (!btn) return;
-      var edition = btn.getAttribute('data-edition') || 'Cracked';
-      var hiddenInput = document.getElementById('regMcEdition');
-      if (hiddenInput) hiddenInput.value = edition;
-      var btns = document.querySelectorAll('#mcEditionButtons .edition-pill-btn');
-      for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.remove('active');
-      }
-      btn.classList.add('active');
-    }
-
-    function updateSignupDpPreview() {
-      var box = document.getElementById('signupDpPreview');
-      var ignVal = document.getElementById('regMcIgn') ? document.getElementById('regMcIgn').value.trim() : '';
-      var userVal = document.getElementById('regUsername') ? document.getElementById('regUsername').value.trim() : '';
-      var labelSource = ignVal || userVal || 'Z';
-      box.style.background = signupDpColor;
-      if (signupDpPhoto) {
-        box.innerHTML = '<img src="' + signupDpPhoto + '" alt="DP" />';
-      } else {
-        box.textContent = getInitialLetter(labelSource);
-      }
-    }
-
-    var __pwdHintShown = false;
-    function triggerPasswordSuggestHint() {
-      if (!__pwdHintShown) {
-        __pwdHintShown = true;
-        showToast('Use Google Suggest Password on keyboard bar');
-      }
-    }
-
-    function toggleRegPasswordVisibility() {
-      var inp = document.getElementById('regPassword');
-      if (!inp) return;
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-    }
-
-    function selectDpColor(btn, mode) {
-      var chosen = btn.getAttribute('data-color') || DP_COLORS[0];
-      var containerId = mode === 'active' ? 'activeColorSwatches' : 'signupColorSwatches';
-      var buttons = document.querySelectorAll('#' + containerId + ' .dp-swatch');
-      for (var i = 0; i < buttons.length; i++) {
-        buttons[i].classList.remove('selected');
-      }
-      btn.classList.add('selected');
-
-      if (mode === 'active' && currentUser) {
-        currentUser.dpColor = chosen;
-        currentUser.avatarUrl = '';
-        safeSetStorage(USER_KEY, JSON.stringify(currentUser));
-        renderUserProfile();
-        showToast('DP color updated');
-      } else {
-        signupDpColor = chosen;
-        signupDpPhoto = '';
-        var clearBtn = document.getElementById('clearSignupPhotoBtn');
-        if (clearBtn) clearBtn.style.display = 'none';
-        updateSignupDpPreview();
-      }
-    }
-
-    function handleDpFileUpload(event, mode) {
-      var file = event.target && event.target.files ? event.target.files[0] : null;
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function (e) {
-        var img = new Image();
-        img.onload = function () {
-          var canvas = document.createElement('canvas');
-          var size = 160;
-          canvas.width = size;
-          canvas.height = size;
-          var ctx = canvas.getContext('2d');
-          var minSide = Math.min(img.width, img.height);
-          var sx = (img.width - minSide) / 2;
-          var sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-
-          if (mode === 'active' && currentUser) {
-            currentUser.avatarUrl = dataUrl;
-            safeSetStorage(USER_KEY, JSON.stringify(currentUser));
-            renderUserProfile();
-            showToast('Profile DP updated');
-          } else {
-            signupDpPhoto = dataUrl;
-            var clearBtn = document.getElementById('clearSignupPhotoBtn');
-            if (clearBtn) clearBtn.style.display = 'inline-block';
-            updateSignupDpPreview();
-          }
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearCustomDpPhoto(mode) {
-      if (mode === 'signup') {
-        signupDpPhoto = '';
-        var inp = document.getElementById('dpPhotoInput');
-        if (inp) inp.value = '';
-        var clearBtn = document.getElementById('clearSignupPhotoBtn');
-        if (clearBtn) clearBtn.style.display = 'none';
-        updateSignupDpPreview();
-      }
-    }
-
-    function getRegisteredAccounts() {
-      try {
-        var raw = safeGetStorage(ACCOUNTS_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch (err) {
-        return {};
-      }
-    }
-
-    function saveRegisteredAccounts(accountsObj) {
-      safeSetStorage(ACCOUNTS_KEY, JSON.stringify(accountsObj));
-    }
-
-    function submitCreateAccount(e) {
-      e.preventDefault();
-      var mcIgn = document.getElementById('regMcIgn').value.trim();
-      var edition = document.getElementById('regMcEdition') ? document.getElementById('regMcEdition').value : 'Cracked';
-      var username = document.getElementById('regUsername').value.trim();
-      var password = document.getElementById('regPassword').value;
-
-      if (!mcIgn || !edition || !username || !password) return;
-
-      var normalizedUsername = username.toLowerCase();
-      var accounts = getRegisteredAccounts();
-
-      if (Object.prototype.hasOwnProperty.call(accounts, normalizedUsername)) {
-        var userInput = document.getElementById('regUsername');
-        if (userInput) {
-          userInput.focus();
-        }
-        showToast('Username "' + username + '" already taken! Choose another');
-        return;
-      }
-
-      var newAccount = {
-        id: 'acc_' + normalizedUsername.replace(/[^a-z0-9_]/g, '_'),
-        username: username,
-        mcIgn: mcIgn,
-        edition: edition,
-        dpColor: signupDpColor,
-        avatarUrl: signupDpPhoto || '',
-        meta: 'IGN: ' + mcIgn + ' • ' + edition
-      };
-
-      accounts[normalizedUsername] = newAccount;
-      saveRegisteredAccounts(accounts);
-      currentUser = newAccount;
-
-      safeSetStorage(USER_KEY, JSON.stringify(currentUser));
-
-      // Trigger browser / Google Password Manager save prompt when supported
-      try {
-        if (window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
-          var cred = new window.PasswordCredential({
-            id: username,
-            name: mcIgn + ' (' + edition + ')',
-            password: password
-          });
-          navigator.credentials.store(cred).catch(function () {});
-        }
-      } catch (err) {}
-
-      renderUserProfile();
-      closeDcModal();
-      showToast('Account created for ' + username);
-    }
-
-    function startDiscordOAuth() {
-      var cleanRedirect = window.location.href.split('#')[0].split('?')[0];
-      var redirectUri = encodeURIComponent(cleanRedirect);
-      var oauthUrl = 'https://discord.com/oauth2/authorize?client_id=' + DISCORD_CLIENT_ID +
-        '&response_type=token&redirect_uri=' + redirectUri + '&scope=identify';
-      window.location.href = oauthUrl;
-    }
-
-    function signOutDc() {
-      currentUser = null;
-      safeRemoveStorage(USER_KEY);
-      renderUserProfile();
-      showToast('Signed out');
-    }
-
-    function toggleMenuDrawer() {
-      document.getElementById('drawerMenu').classList.toggle('open');
-    }
-
-    function closeMenuDrawer() {
-      document.getElementById('drawerMenu').classList.remove('open');
-    }
-
-    function toggleGiftCardGuide() {
-      var box = document.getElementById('giftCardGuideBox');
-      box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none';
-    }
-
-    function applyGiftCardGuideForItem(item) {
-      var img = document.getElementById('giftCardGuideImg');
-      var cap = document.getElementById('giftCardGuideCaption');
-      if (item && item.id === 'server') {
-        img.src = 'https://i.ibb.co/vv1QJ5zs/Screenshot-20261213-190104-Chrome.jpg';
-        cap.textContent = 'RyzenMC Server Setup Gift Card Details Guide';
-      } else {
-        img.src = 'https://i.ibb.co/hJd44vMg/Screenshot-20261213-190039-Chrome.jpg';
-        cap.textContent = 'Aroxic PvP Aura Edition Pack Gift Card Details Guide';
-      }
-    }
-
-    function openOrderFor(item) {
-      selectedItem = item;
-      applyGiftCardGuideForItem(item);
-      document.getElementById('giftCardGuideBox').style.display = 'none';
-      var stats = getDeliveryStats();
-      document.getElementById('checkoutItemName').textContent = item.name;
-      document.getElementById('checkoutItemPrice').textContent = '₹' + item.price + ' (50% OFF from ₹' + item.oldPrice + ')';
-      document.getElementById('checkoutEtaText').textContent =
-        'Delivery at 4:00 PM ' + stats.dayLabel + ' (' + stats.etaText + ')';
-      document.getElementById('orderStepBox').style.display = 'block';
-      document.getElementById('orderConfirmedBox').style.display = 'none';
-      document.getElementById('orderModal').classList.add('open');
-    }
-
-    function openSelectedOrder() {
-      openOrderFor(selectedItem);
-    }
-
-    function closeOrderModal() {
-      document.getElementById('orderModal').classList.remove('open');
-    }
-
-    function orderItem(key) {
-      var itemKey = ITEMS[key] ? key : 'pack';
-      var item = ITEMS[itemKey];
-      if (!cartItems[itemKey] || cartItems[itemKey] < 1) {
-        cartItems[itemKey] = 1;
-      }
-      syncCartBadge();
-      openOrderFor(item);
-    }
-
-    function addItemCart(key) {
-      var itemKey = ITEMS[key] ? key : 'pack';
-      var item = ITEMS[itemKey];
-      cartItems[itemKey] = (cartItems[itemKey] || 0) + 1;
-      syncCartBadge();
-      selectedItem = item;
-      showToast('Added ' + item.name);
-    }
-
-    function removeSavedOrdersForItem(item) {
-      if (!currentUser || !currentUser.id || !item) return false;
-      var list = getUserOrders(currentUser.id);
-      if (!list || list.length === 0) return false;
-
-      var filtered = list.filter(function (entry) {
-        if (!entry) return false;
-        if (entry.itemId && entry.itemId === item.id) return false;
-        if (entry.itemName && entry.itemName === item.name) return false;
-        if (item.id === 'pack' && entry.itemName && entry.itemName.toLowerCase().indexOf('aura') !== -1) return false;
-        if (item.id === 'server' && entry.itemName && entry.itemName.toLowerCase().indexOf('ryzenmc') !== -1) return false;
-        return true;
-      });
-
-      if (filtered.length !== list.length) {
-        safeSetStorage(ORDERS_PREFIX + currentUser.id, JSON.stringify(filtered));
-        renderUserProfile();
-        return true;
-      }
-      return false;
-    }
-
-    function removeItemCart(key) {
-      var itemKey = ITEMS[key] ? key : 'pack';
-      var item = ITEMS[itemKey];
-      var hadInCart = Boolean(cartItems[itemKey]);
-
-      if (hadInCart) {
-        cartItems[itemKey] -= 1;
-        if (cartItems[itemKey] <= 0) {
-          delete cartItems[itemKey];
-        }
-        syncCartBadge();
-      }
-
-      var removedSaved = removeSavedOrdersForItem(item);
-
-      if (!hadInCart && !removedSaved) {
-        showToast(item.name + ' is not in cart or saved orders');
-        return;
-      }
-
-      if (hadInCart && removedSaved) {
-        showToast('Removed ' + item.name + ' from cart & saved orders');
-      } else if (removedSaved) {
-        showToast('Removed ' + item.name + ' from saved orders');
-      } else {
-        showToast('Removed ' + item.name + ' from cart');
-      }
-    }
-
-    function copyOrderSummary() {
-      var who = currentUser ? currentUser.username : 'Guest';
-      var txt = selectedItem.name + ' - ₹' + selectedItem.price + ' (DC: ' + who + ')';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () {
-          showToast('Copied order summary');
-        });
-      } else {
-        showToast(txt);
-      }
-    }
-
-    function confirmFormSubmitted() {
-      var stats = getDeliveryStats();
-      var code = 'ZYL-' + Math.floor(1000 + Math.random() * 9000);
-
-      if (!currentUser) {
-        var guestTag = 'Guest_' + Math.floor(1000 + Math.random() * 9000);
-        currentUser = {
-          id: 'guest_' + guestTag,
-          username: guestTag,
-          avatarUrl: '',
-          meta: 'Saved Guest Order Profile'
-        };
-        safeSetStorage(USER_KEY, JSON.stringify(currentUser));
-      }
-
-      var etaLabel = '4:00 PM ' + stats.dayLabel + ' (' + stats.etaText + ')';
-      saveUserOrder(currentUser.id, {
-        code: code,
-        itemId: selectedItem.id,
-        itemName: selectedItem.name,
-        eta: etaLabel
-      });
-
-      renderUserProfile();
-      document.getElementById('orderStepBox').style.display = 'none';
-      document.getElementById('orderConfirmedBox').style.display = 'block';
-      document.getElementById('confirmedDetailText').textContent =
-        'Order #' + code + ' saved under ' + currentUser.username + '. Delivery at ' + etaLabel + ' after code verification.';
-    }
-
-    function openPhotoModal(src, caption) {
-      document.getElementById('photoFullImg').src = src;
-      document.getElementById('photoCaption').textContent = caption;
-      document.getElementById('photoModal').classList.add('open');
-    }
-
-    function closePhotoModal() {
-      document.getElementById('photoModal').classList.remove('open');
-    }
-
-    (function enableRightToLeftSwipeBack() {
-      var startX = 0;
-      var startY = 0;
-      var tracking = false;
-
-      function onTouchStart(e) {
-        if (!e.touches || e.touches.length !== 1) return;
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
-        tracking = true;
-      }
-
-      function onTouchEnd(e) {
-        if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
-        tracking = false;
-        var endX = e.changedTouches[0].clientX;
-        var endY = e.changedTouches[0].clientY;
-        var dx = endX - startX;
-        var dy = endY - startY;
-
-        // Right-to-left horizontal swipe (dx < -75px and more horizontal than vertical)
-        if (dx < -75 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          var photoModal = document.getElementById('photoModal');
-          var orderModal = document.getElementById('orderModal');
-          var dcModal = document.getElementById('dcModal');
-          var drawer = document.getElementById('drawerMenu');
-
-          if (photoModal && photoModal.classList.contains('open')) {
-            closePhotoModal();
-          } else if (orderModal && orderModal.classList.contains('open')) {
-            closeOrderModal();
-          } else if (dcModal && dcModal.classList.contains('open')) {
-            closeDcModal();
-          } else if (drawer && drawer.classList.contains('open')) {
-            closeMenuDrawer();
-          } else if (window.location.hash && window.location.hash !== '#top') {
-            window.location.hash = '#top';
-          } else if (window.history && window.history.length > 1) {
-            window.history.back();
-          }
-        }
-      }
-
-      document.addEventListener('touchstart', onTouchStart, { passive: true });
-      document.addEventListener('touchend', onTouchEnd, { passive: true });
-    })();
-
-    refreshDeliveryUI();
-    loadUserFromStorage();
-    setInterval(refreshDeliveryUI, 1000);
-  </script>
-</body>
-</html>
+<div class="fire-banner">
+🔥 50% OFF SALE IS LIVE — LIMITED TIME LAUNCH OFFER! 🔥
+</div>
+
+<header class="topbar">
+<div class="topbar-inner">
+<a href="#top" class="brand">
+<span class="brand-bolt">⚡</span>
+<span>ZYLEN<span style="color:#a78bfa;">STORE</span></span>
+</a>
+
+<div class="nav-controls">
+<button type="button" class="profile-pill" onclick="openDcModal()">
+<span id="navDpBadge" class="nav-dp-badge"></span>
+<img id="navDcAvatar" class="dc-avatar-mini" src="" alt="DC" />
+<span id="navDcIcon">🎮</span>
+<span id="navProfileLabel">PROFILE</span>
+</button>
+
+<button type="button" class="cart-pill" onclick="openSelectedOrder()">
+<span>🛒</span>
+<span class="cart-badge" id="cartCount">0</span>
+</button>
+
+<button type="button" class="hamburger-btn" onclick="toggleMenuDrawer()" aria-label="Menu">=</button>
+</div>
+</div>
+
+<div class="drawer-menu" id="drawerMenu">
+<a
+href="https://www.instagram.com/zylenstore.in?fqnt=dHdrM3Njd2Z4N3c="
+target="_blank"
+rel="noopener noreferrer"
+class="ig-follow-btn"
+>
+<span>📷 FOLLOW US ON INSTAGRAM ↗</span>
+</a>
+<a
+href="https://youtube.com/@zylenstoreindia?si=MOVzO2NdrsmL9g9u"
+target="_blank"
+rel="noopener noreferrer"
+class="yt-follow-btn"
+>
+<span>▶ SUBSCRIBE US ON YOUTUBE ↗</span>
+</a>
+<button type="button" class="btn-secondary" onclick="closeMenuDrawer(); openDcModal('discord');">
+SIGN IN WITH DISCORD
+</button>
+<button type="button" class="btn-secondary" onclick="closeMenuDrawer(); openDcModal('signup');">
+CREATE ACCOUNT (IGN / DP)
+</button>
+</div>
+</header>
+
+<main class="container">
+
+<!-- Discord Profile & 4:00 PM Delivery Progress Box -->
+<section class="card">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+<div style="display:flex; align-items:center; gap:10px; min-width:0;">
+<div id="trackerDpBadge" class="tracker-dp-badge"></div>
+<img id="trackerDcAvatar" src="" alt="Avatar" style="display:none; width:40px; height:40px; border-radius:11px; border:1px solid #5865f2; object-fit:cover;" />
+<div style="min-width:0;">
+<div style="font-family:var(--font-pixel); font-size:12px; color:#fff;" id="trackerUserTitle">GUEST PLAYER</div>
+<div style="font-size:11px; color:var(--text-muted); margin-top:3px;" id="trackerUserSub">Sign in with Discord or Create Account to save order status</div>
+</div>
+</div>
+<button type="button" class="profile-pill" id="trackerSignInBtn" onclick="openDcModal()" style="background:#5865f2; border-color:#7983f5; flex-shrink:0;">
+SIGN IN / UP
+</button>
+</div>
+
+<div class="sub-box" style="margin-bottom:0; text-align:center; padding:16px 14px;">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+<span style="font-family:var(--font-pixel); font-size:10px; color:#c4b5fd;">4:00 PM DELIVERY DROP</span>
+<span id="dateDisplay" style="font-size:11px; color:#a78bfa;">Loading date...</span>
+</div>
+
+<div id="hoursLeftText" style="font-family:var(--font-pixel); font-size:20px; line-height:1.25; color:#fde047; text-shadow:0 0 14px rgba(245, 158, 11, 0.45); margin:6px 0 10px;">
+Calculating...
+</div>
+
+<p style="font-size:12px; color:#f4f4f6; line-height:1.5;" id="deliveryNoteText">
+All orders you place will be received at 4:00 PM after Amazon Pay Gift Card code check.
+</p>
+</div>
+
+<div id="savedOrdersBox" style="display:none; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-soft);">
+<div style="font-family:var(--font-pixel); font-size:10px; color:#a78bfa; margin-bottom:8px;">
+YOUR SAVED ORDER STATUS
+</div>
+<div id="savedOrdersList"></div>
+</div>
+</section>
+
+<div class="products-grid">
+<!-- Texture Pack Card + Video Directly Below Order Now -->
+<section class="card" style="margin-top:8px;">
+<img
+src="https://i.ibb.co/kgwFS4y2/Screenshot-20261125-003154-Gallery.jpg"
+alt="Aroxic PvP Aura Edition Logo"
+class="floating-logo"
+/>
+
+<span class="tag-pill">🔥 50% OFF ACTIVE</span>
+<h1 class="card-title">AROXIC PVP AURA EDITION</h1>
+<p class="card-sub">Every version supported • Java & Bedrock</p>
+
+<div class="price-line">
+<span style="font-size:16px; color:var(--text-muted);">₹</span>
+<span class="price-now">85</span>
+<span class="price-old">₹170</span>
+<span class="off-badge">50% OFF</span>
+<span style="font-size:11px; color:var(--text-muted); margin-left:auto;">One-time purchase</span>
+</div>
+
+<div class="sub-box">
+<div style="font-family:var(--font-pixel); font-size:12px; color:#fff;">16X RESOLUTION</div>
+<div style="font-size:11px; color:var(--text-muted); margin-top:3px;">FPS BOOST + PVP OPTIMIZED</div>
+</div>
+
+<div class="grid-2">
+<div class="sub-box" style="margin-bottom:0;">
+<div style="font-size:10px; color:var(--text-muted);">TEXTURES</div>
+<div style="font-size:12px; font-weight:700; color:#fff; margin-top:4px;">1000+ Custom Items</div>
+</div>
+<div class="sub-box" style="margin-bottom:0;">
+<div style="font-size:10px; color:var(--text-muted);">FILE SIZE</div>
+<div style="font-size:12px; font-weight:700; color:#fff; margin-top:4px;">16.46 MB</div>
+</div>
+</div>
+
+<div class="meta-row">
+<span class="meta-label">Version Support</span>
+<span class="meta-val">Every Version (1.8 - 1.21+)</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">PvP Optimization</span>
+<span class="meta-val">Low Fire, Short Swords & UI</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">Benefit</span>
+<span class="gold-text">👑 Lifetime license</span>
+</div>
+
+<button type="button" class="btn-primary" onclick="orderItem('pack')">• ORDER NOW</button>
+<div style="display:flex; gap:8px; margin-top:8px;">
+<button type="button" class="btn-secondary" style="margin-top:0; flex:1;" onclick="addItemCart('pack')">[ + Add Pack to Cart ]</button>
+<button type="button" class="btn-secondary" style="margin-top:0; width:auto; padding:11px 14px; border-color:rgba(248,113,113,0.45); color:#fca5a5;" onclick="removeItemCart('pack')" title="Remove Pack from Cart">✕ Remove</button>
+</div>
+
+<div class="media-block">
+<div style="font-family:var(--font-pixel); font-size:11px; color:#fff; margin-bottom:10px;">
+OFFICIAL PACK SHOWCASE VIDEO
+</div>
+<video
+src="https://files.catbox.moe/b1blzy.mp4"
+poster="https://i.ibb.co/kgwFS4y2/Screenshot-20261125-003154-Gallery.jpg"
+controls
+playsinline
+preload="metadata"
+></video>
+</div>
+</section>
+
+<!-- RyzenMC Server Setup Card + 3 Photos Directly Below Order Now -->
+<section class="card" style="margin-top:8px;">
+<img
+src="https://i.ibb.co/fYMpC0bC/IMG-6b26fce6-1d7e-4c93-8f4a-954a4df7bae8-1.jpg"
+alt="RyzenMC Server Setup Logo"
+class="floating-logo"
+/>
+
+<span class="tag-pill">⚔️ PRIVATE PVP SERVER SETUP</span>
+<h2 class="card-title">RYZENMC SERVER SETUP</h2>
+<p class="card-sub">Private PvP server • Large lag-free city map to PvP & explore</p>
+
+<div class="price-line">
+<span style="font-size:16px; color:var(--text-muted);">₹</span>
+<span class="price-now">135</span>
+<span class="price-old">₹270</span>
+<span class="off-badge">50% OFF</span>
+<span style="font-size:11px; color:var(--text-muted); margin-left:auto;">One-time purchase</span>
+</div>
+
+<div class="sub-box">
+<div style="font-family:var(--font-pixel); font-size:12px; color:#fff;">LARGE LAG-FREE CITY MAP</div>
+<div style="font-size:11px; color:var(--text-muted); margin-top:3px;">BUILT FOR PRIVATE PVP & EXPLORATION</div>
+</div>
+
+<div class="grid-2">
+<div class="sub-box" style="margin-bottom:0;">
+<div style="font-size:10px; color:var(--text-muted);">SERVER MODE</div>
+<div style="font-size:12px; font-weight:700; color:#fff; margin-top:4px;">Private PvP</div>
+</div>
+<div class="sub-box" style="margin-bottom:0;">
+<div style="font-size:10px; color:var(--text-muted);">PERFORMANCE</div>
+<div style="font-size:12px; font-weight:700; color:#fff; margin-top:4px;">Lag-Free City</div>
+</div>
+</div>
+
+<div class="meta-row">
+<span class="meta-label">Map Area</span>
+<span class="meta-val">Large City to PvP & Explore</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">Server Type</span>
+<span class="meta-val">Private Server Setup</span>
+</div>
+<div class="meta-row">
+<span class="meta-label">Benefit</span>
+<span class="gold-text">👑 Lifetime license</span>
+</div>
+
+<button type="button" class="btn-primary" onclick="orderItem('server')">• ORDER NOW</button>
+<div style="display:flex; gap:8px; margin-top:8px;">
+<button type="button" class="btn-secondary" style="margin-top:0; flex:1;" onclick="addItemCart('server')">[ + Add Setup to Cart ]</button>
+<button type="button" class="btn-secondary" style="margin-top:0; width:auto; padding:11px 14px; border-color:rgba(248,113,113,0.45); color:#fca5a5;" onclick="removeItemCart('server')" title="Remove Setup from Cart">✕ Remove</button>
+</div>
+
+<div class="media-block">
+<div style="font-family:var(--font-pixel); font-size:11px; color:#fff; margin-bottom:6px;">
+RYZENMC SERVER SETUP SHOWCASE
+</div>
+<p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+Tap any photo to open full screen.
+</p>
+
+<div class="shot-card" onclick="openPhotoModal('https://i.ibb.co/YB9t5tY0/2026-12-10-15-50-31.png', 'RyzenMC City Spawn #1')">
+<img src="https://i.ibb.co/YB9t5tY0/2026-12-10-15-50-31.png" alt="RyzenMC Showcase 1" />
+<span class="shot-label">#1 CITY VIEW</span>
+</div>
+
+<div class="shot-card" onclick="openPhotoModal('https://i.ibb.co/8nVwvPkC/2026-12-11-15-28-18.png', 'RyzenMC PvP City Streets #2')">
+<img src="https://i.ibb.co/8nVwvPkC/2026-12-11-15-28-18.png" alt="RyzenMC Showcase 2" />
+<span class="shot-label">#2 PVP ARENA & STREETS</span>
+</div>
+
+<div class="shot-card" onclick="openPhotoModal('https://i.ibb.co/RpCG3p3W/2026-12-10-15-51-54.png', 'RyzenMC Lag-Free Exploration #3')">
+<img src="https://i.ibb.co/RpCG3p3W/2026-12-10-15-51-54.png" alt="RyzenMC Showcase 3" />
+<span class="shot-label">#3 LAG-FREE EXPLORATION</span>
+</div>
+</div>
+</section>
+
+</div>
+
+<div style="text-align:center;">
+<button type="button" class="profile-pill" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" style="padding:10px 18px; font-size:11px;">
+↑ Back to top
+</button>
+</div>
+
+</main>
+
+<!-- Account & Discord Sign-In Modal -->
+<div class="modal-backdrop" id="dcModal">
+<div class="modal-card">
+<div class="modal-head">
+<span id="accountModalTitle">ACCOUNT & SIGN IN</span>
+<button type="button" class="close-btn" onclick="closeDcModal()">✕</button>
+</div>
+
+<div id="dcSignInFormBox">
+<div class="auth-tabs">
+<button type="button" class="auth-tab-btn active" id="tabBtnDiscord" onclick="switchAuthTab('discord')">
+DISCORD LOGIN
+</button>
+<button type="button" class="auth-tab-btn" id="tabBtnSignup" onclick="switchAuthTab('signup')">
+CREATE ACCOUNT
+</button>
+</div>
+
+<div id="authPaneDiscord">
+<p style="font-size:11px; color:var(--text-muted); line-height:1.5; margin-bottom:14px;">
+Continue with Discord to authorize your account (App ID: <strong style="color:#c4b5fd;">1581672064140443822</strong>) and save your order status:
+</p>
+
+<button type="button" class="btn-discord" onclick="startDiscordOAuth()">
+<span>CONTINUE WITH DISCORD</span>
+</button>
+
+<button type="button" class="btn-secondary" onclick="switchAuthTab('signup')" style="margin-top:12px;">
+OR CREATE ACCOUNT WITH MINECRAFT IGN & DP →
+</button>
+</div>
+
+<form id="authPaneSignup" name="zylenSignupForm" action="#signup" method="post" autocomplete="on" style="display:none;" onsubmit="submitCreateAccount(event)">
+<div class="dp-preview-row">
+<div class="dp-avatar-circle" id="signupDpPreview" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);">
+Z
+</div>
+<div style="flex:1; min-width:0;">
+<div style="font-family:var(--font-pixel); font-size:10px; color:#fff; margin-bottom:4px;">
+SET PROFILE DP
+</div>
+<div style="font-size:10px; color:var(--text-muted); margin-bottom:6px;">
+Pick 1 of 6 DP colors or upload photo
+</div>
+<label style="display:inline-block; padding:5px 9px; border-radius:8px; background:#231e36; border:1px solid var(--border-purple); color:#c4b5fd; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
+📷 UPLOAD DP PHOTO
+<input type="file" id="dpPhotoInput" accept="image/*" style="display:none;" onchange="handleDpFileUpload(event, 'signup')" />
+</label>
+<button type="button" id="clearSignupPhotoBtn" onclick="clearCustomDpPhoto('signup')" style="display:none; margin-left:4px; padding:5px 8px; border-radius:8px; background:transparent; border:1px solid rgba(248,113,113,0.45); color:#fca5a5; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
+✕
+</button>
+</div>
+</div>
+
+<div style="font-family:var(--font-pixel); font-size:9px; color:#c4b5fd;">CHOOSE DP COLOR (6 COLORS)</div>
+<div class="dp-swatches" id="signupColorSwatches">
+<button type="button" class="dp-swatch selected" data-color="linear-gradient(135deg,#7c3aed,#4c1d95)" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);" onclick="selectDpColor(this, 'signup')" title="Royal Purple">1</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#dc2626,#7f1d1d)" style="background:linear-gradient(135deg,#dc2626,#7f1d1d);" onclick="selectDpColor(this, 'signup')" title="Crimson Red">2</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#0284c7,#0c4a6e)" style="background:linear-gradient(135deg,#0284c7,#0c4a6e);" onclick="selectDpColor(this, 'signup')" title="Electric Blue">3</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#059669,#064e3b)" style="background:linear-gradient(135deg,#059669,#064e3b);" onclick="selectDpColor(this, 'signup')" title="Emerald Green">4</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#f59e0b,#92400e)" style="background:linear-gradient(135deg,#f59e0b,#92400e);" onclick="selectDpColor(this, 'signup')" title="Golden Amber">5</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#db2777,#831843)" style="background:linear-gradient(135deg,#db2777,#831843);" onclick="selectDpColor(this, 'signup')" title="Neon Pink">6</button>
+</div>
+
+<label for="regMcIgn" style="font-size:11px; color:#e5e7eb;">Minecraft IGN</label>
+<input type="text" id="regMcIgn" name="nickname" autocomplete="nickname" autocapitalize="none" spellcheck="false" class="field-input" placeholder="e.g. Aroxic" required oninput="updateSignupDpPreview()" />
+
+<div style="font-size:11px; color:#e5e7eb;">Edition</div>
+<input type="hidden" id="regMcEdition" value="Cracked" />
+<div class="edition-toggle-row" id="mcEditionButtons">
+<button type="button" class="edition-pill-btn active" data-edition="Cracked" onclick="selectMcEdition(this)">
+CRACKED
+</button>
+<button type="button" class="edition-pill-btn" data-edition="Premium" onclick="selectMcEdition(this)">
+PREMIUM
+</button>
+</div>
+
+<label for="regUsername" style="font-size:11px; color:#e5e7eb;">Username</label>
+<input type="text" id="regUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" class="field-input" placeholder="Enter your username" required oninput="updateSignupDpPreview()" />
+
+<label for="regPassword" style="font-size:11px; color:#e5e7eb;">Password</label>
+<div style="position:relative; margin-top:6px; margin-bottom:12px;">
+<input
+type="password"
+id="regPassword"
+name="new-password"
+autocomplete="new-password"
+passwordrules="minlength: 12; required: lower; required: upper; required: digit; required: [-];"
+class="field-input"
+style="margin-top:0; margin-bottom:0; padding-right:42px;"
+placeholder="Tap to use Google Suggest Password"
+minlength="6"
+required
+onfocus="triggerPasswordSuggestHint()"
+/>
+<button
+type="button"
+onclick="toggleRegPasswordVisibility()"
+id="togglePwdEyeBtn"
+aria-label="Show or hide password"
+style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:transparent; border:none; color:#a78bfa; font-size:13px; cursor:pointer; padding:4px;"
+>
+👁
+</button>
+</div>
+
+<button type="submit" class="btn-primary">CREATE ACCOUNT & SAVE DP</button>
+</form>
+</div>
+
+<div id="dcLoggedInBox" style="display:none;">
+<div class="dp-preview-row">
+<div class="dp-avatar-circle" id="activeDpPreview" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);">
+Z
+</div>
+<div style="flex:1; min-width:0;">
+<div style="font-family:var(--font-pixel); font-size:12px; color:#fff;" id="activeDcName">-</div>
+<div style="font-size:11px; color:var(--text-muted); margin-top:4px; word-break:break-word;" id="activeDcMeta">-</div>
+<div style="margin-top:6px;">
+<label style="display:inline-block; padding:5px 9px; border-radius:8px; background:#231e36; border:1px solid var(--border-purple); color:#c4b5fd; font-family:var(--font-pixel); font-size:9px; cursor:pointer;">
+📷 CHANGE DP PHOTO
+<input type="file" accept="image/*" style="display:none;" onchange="handleDpFileUpload(event, 'active')" />
+</label>
+</div>
+</div>
+</div>
+
+<div style="font-family:var(--font-pixel); font-size:9px; color:#c4b5fd;">CHANGE DP COLOR (6 COLORS)</div>
+<div class="dp-swatches" id="activeColorSwatches">
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#7c3aed,#4c1d95)" style="background:linear-gradient(135deg,#7c3aed,#4c1d95);" onclick="selectDpColor(this, 'active')" title="Royal Purple">1</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#dc2626,#7f1d1d)" style="background:linear-gradient(135deg,#dc2626,#7f1d1d);" onclick="selectDpColor(this, 'active')" title="Crimson Red">2</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#0284c7,#0c4a6e)" style="background:linear-gradient(135deg,#0284c7,#0c4a6e);" onclick="selectDpColor(this, 'active')" title="Electric Blue">3</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#059669,#064e3b)" style="background:linear-gradient(135deg,#059669,#064e3b);" onclick="selectDpColor(this, 'active')" title="Emerald Green">4</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#f59e0b,#92400e)" style="background:linear-gradient(135deg,#f59e0b,#92400e);" onclick="selectDpColor(this, 'active')" title="Golden Amber">5</button>
+<button type="button" class="dp-swatch" data-color="linear-gradient(135deg,#db2777,#831843)" style="background:linear-gradient(135deg,#db2777,#831843);" onclick="selectDpColor(this, 'active')" title="Neon Pink">6</button>
+</div>
+
+<button type="button" class="btn-secondary" onclick="signOutDc()">SWITCH / SIGN OUT ACCOUNT</button>
+<button type="button" class="btn-primary" onclick="closeDcModal()">DONE</button>
+</div>
+</div>
+</div>
+
+<!-- Order Verification Modal (4:00 PM Delivery + Google Form) -->
+<div class="modal-backdrop" id="orderModal">
+<div class="modal-card">
+<div class="modal-head">
+<span>4:00 PM GIFT CARD CHECKOUT</span>
+<button type="button" class="close-btn" onclick="closeOrderModal()">✕</button>
+</div>
+<div style="font-size:10px; color:var(--text-muted); margin:-8px 0 12px; text-align:center;">
+Swipe right-to-left to return to main page
+</div>
+
+<div id="orderStepBox">
+<div class="sub-box">
+<div style="font-family:var(--font-pixel); font-size:11px; color:#fff;" id="checkoutItemName">-</div>
+<div style="font-family:var(--font-pixel); font-size:14px; color:#a78bfa; margin-top:5px;" id="checkoutItemPrice">-</div>
+<div style="font-size:11px; color:#fde047; margin-top:6px;" id="checkoutEtaText">Delivery at 4:00 PM</div>
+</div>
+
+<div style="font-size:11px; color:#e5e7eb; line-height:1.55; margin-bottom:10px;">
+<div>1. Buy an Amazon Pay Gift Card for the amount above.</div>
+
+<button
+type="button"
+onclick="toggleGiftCardGuide()"
+style="width:100%; margin:8px 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(74, 222, 128, 0.55); background:rgba(20, 83, 45, 0.45); color:#4ade80; font-family:var(--font-pixel); font-size:10px; font-weight:700; cursor:pointer; text-align:left;"
+>
+HOW TO BUY A GIFT CARD ▾
+</button>
+
+<div id="giftCardGuideBox" style="display:none; background:#101815; border:1px solid rgba(74, 222, 128, 0.35); border-radius:12px; padding:11px; margin-bottom:10px;">
+<a
+href="https://www.amazon.in/dp/B018TV95KW"
+target="_blank"
+rel="noopener noreferrer"
+style="display:block; text-align:center; text-decoration:none; width:100%; padding:10px 12px; border-radius:8px; background:#16a34a; color:#fff; font-family:var(--font-pixel); font-size:10px; font-weight:700; margin-bottom:10px;"
+>
+PURCHASE AMAZON GIFT CARD ↗
+</a>
+<div style="font-size:11px; color:#dcfce7; margin-bottom:8px; line-height:1.45;">
+Fill details like this when buying the gift card:
+</div>
+<img
+id="giftCardGuideImg"
+src="https://i.ibb.co/hJd44vMg/Screenshot-20261213-190039-Chrome.jpg"
+alt="Gift Card Filling Details Guide"
+onclick="openPhotoModal(this.src, document.getElementById('giftCardGuideCaption').textContent)"
+style="width:100%; border-radius:10px; border:1px solid rgba(74, 222, 128, 0.35); display:block; cursor:pointer;"
+/>
+<div id="giftCardGuideCaption" style="font-size:10px; color:#86efac; margin-top:6px; text-align:center;">
+Texture Pack Gift Card Details Guide
+</div>
+</div>
+
+<div>2. Open the form below and submit your Discord username, IGN, and Gift Card code.</div>
+<div>3. You will receive your order at <strong>4:00 PM</strong> after code check.</div>
+</div>
+
+<button type="button" class="btn-secondary" onclick="copyOrderSummary()">📋 Copy Order Summary</button>
+
+<a
+href="https://forms.gle/PBrPSpBsnjinANk78"
+target="_blank"
+rel="noopener noreferrer"
+class="form-link-btn"
+>
+OPEN VERIFICATION FORM ↗
+</a>
+
+<button type="button" class="btn-secondary" onclick="confirmFormSubmitted()">
+✓ I Submitted Form (Save Status)
+</button>
+</div>
+
+<div id="orderConfirmedBox" style="display:none;">
+<div class="sub-box">
+<div style="font-family:var(--font-pixel); font-size:11px; color:#a78bfa;">STATUS SAVED</div>
+<div style="font-size:12px; color:#fff; margin-top:6px; line-height:1.5;" id="confirmedDetailText">
+Awaiting manual verification for 4:00 PM delivery.
+</div>
+</div>
+<button type="button" class="btn-primary" onclick="closeOrderModal()">DONE</button>
+</div>
+</div>
+</div>
+
+<!-- Photo Lightbox Modal -->
+<div class="modal-backdrop" id="photoModal" onclick="closePhotoModal()">
+<div class="modal-card" style="max-width:520px;" onclick="event.stopPropagation()">
+<div class="modal-head">
+<span id="photoCaption">Screenshot</span>
+<button type="button" class="close-btn" onclick="closePhotoModal()">✕</button>
+</div>
+<img id="photoFullImg" src="" alt="Full Screenshot" style="width:100%; border-radius:12px; display:block;" />
+</div>
+</div>
+
+<div class="status-toast" id="toast">Updated</div>
+
+<script>
+// Your Discord Developer Portal Application ID
+var DISCORD_CLIENT_ID = '1581672064140443822';
+
+var ITEMS = {
+pack: {
+id: 'pack',
+name: 'Aroxic PvP Aura Edition (16x Pack)',
+price: 85,
+oldPrice: 170
+},
+server: {
+id: 'server',
+name: 'RyzenMC Server Setup (Private PvP City Map)',
+price: 135,
+oldPrice: 270
+}
+};
+
+var USER_KEY = 'zylen_dc_user_v4';
+var ACCOUNTS_KEY = 'zylen_registered_accounts_v1';
+var ORDERS_PREFIX = 'zylen_dc_orders_v4_';
+
+var DP_COLORS = [
+'linear-gradient(135deg,#7c3aed,#4c1d95)',
+'linear-gradient(135deg,#dc2626,#7f1d1d)',
+'linear-gradient(135deg,#0284c7,#0c4a6e)',
+'linear-gradient(135deg,#059669,#064e3b)',
+'linear-gradient(135deg,#f59e0b,#92400e)',
+'linear-gradient(135deg,#db2777,#831843)'
+ ];
+
+var currentUser = null;
+var selectedItem = ITEMS.pack;
+var cartItems = {};
+var cartCount = 0;
+var signupDpColor = DP_COLORS[0];
+var signupDpPhoto = '';
+
+function syncCartBadge() {
+var total = 0;
+for (var k in cartItems) {
+if (Object.prototype.hasOwnProperty.call(cartItems, k)) {
+total += cartItems[k];
+}
+}
+cartCount = total;
+document.getElementById('cartCount').textContent = String(cartCount);
+}
+
+function safeGetStorage(key) {
+try {
+return window.localStorage ? window.localStorage.getItem(key) : null;
+} catch (e) {
+return null;
+}
+}
+
+function safeSetStorage(key, val) {
+try {
+if (window.localStorage) {
+window.localStorage.setItem(key, val);
+}
+} catch (e) {}
+}
+
+function safeRemoveStorage(key) {
+try {
+if (window.localStorage) {
+window.localStorage.removeItem(key);
+}
+} catch (e) {}
+}
+
+function showToast(msg) {
+var toast = document.getElementById('toast');
+toast.textContent = msg;
+toast.classList.add('show');
+clearTimeout(window.__zylenToastTimer);
+window.__zylenToastTimer = setTimeout(function () {
+toast.classList.remove('show');
+}, 2600);
+}
+
+function getDeliveryStats() {
+var now = new Date();
+var target = new Date(now);
+target.setHours(16, 0, 0, 0);
+
+var dayLabel = 'Today';
+if (now >= target) {
+target.setDate(target.getDate() + 1);
+dayLabel = 'Tomorrow';
+}
+
+var prev4pm = new Date(target);
+prev4pm.setDate(prev4pm.getDate() - 1);
+
+var totalMs = 24 * 60 * 60 * 1000;
+var elapsedMs = Math.max(0, Math.min(totalMs, now - prev4pm));
+var diffMs = Math.max(0, target - now);
+
+var pct = Math.min(99, Math.max(5, Math.round((elapsedMs / totalMs) * 100)));
+var hours = Math.floor(diffMs / (1000 * 60 * 60));
+var mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+var secs = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+var dateStr = now.toDateString();
+var etaText = hours + 'h ' + mins + 'm ' + secs + 's left';
+
+return {
+dateStr: dateStr,
+dayLabel: dayLabel,
+pct: pct,
+etaText: etaText
+};
+}
+
+function refreshDeliveryUI() {
+var stats = getDeliveryStats();
+document.getElementById('dateDisplay').textContent = stats.dateStr;
+document.getElementById('hoursLeftText').textContent = stats.etaText.toUpperCase();
+document.getElementById('deliveryNoteText').textContent =
+'All orders you place will be received at 4:00 PM ' + stats.dayLabel + ' after Amazon Pay Gift Card code check.';
+}
+
+function getUserOrders(userId) {
+if (!userId) return [];
+try {
+var raw = safeGetStorage(ORDERS_PREFIX + userId);
+return raw ? JSON.parse(raw) : [];
+} catch (e) {
+return [];
+}
+}
+
+function saveUserOrder(userId, entry) {
+if (!userId) return;
+var list = getUserOrders(userId);
+list.unshift(entry);
+safeSetStorage(ORDERS_PREFIX + userId, JSON.stringify(list));
+}
+
+function getInitialLetter(name) {
+var clean = (name || 'Z').trim();
+return clean ? clean.charAt(0).toUpperCase() : 'Z';
+}
+
+function renderDpElement(el, user, isFlex) {
+if (!el || !user) return;
+var color = user.dpColor || DP_COLORS[0];
+if (user.avatarUrl) {
+el.style.background = color;
+el.innerHTML = '<img src="' + user.avatarUrl + '" alt="DP" style="width:100%;height:100%;object-fit:cover;display:block;" />';
+} else {
+el.style.background = color;
+el.textContent = getInitialLetter(user.username);
+}
+el.style.display = isFlex
