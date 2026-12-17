@@ -628,7 +628,6 @@ font-weight: 700;
 margin-top: 10px;
 }
 
-
 .auth-tabs {
 display: grid;
 grid-template-columns: 1fr 1fr;
@@ -1453,4 +1452,573 @@ el.innerHTML = '<img src="' + user.avatarUrl + '" alt="DP" style="width:100%;hei
 el.style.background = color;
 el.textContent = getInitialLetter(user.username);
 }
-el.style.display = isFlex
+el.style.display = isFlex ? 'flex' : 'inline-flex';
+}
+
+function renderUserProfile() {
+var navLabel = document.getElementById('navProfileLabel');
+var navAvatar = document.getElementById('navDcAvatar');
+var navDpBadge = document.getElementById('navDpBadge');
+var navIcon = document.getElementById('navDcIcon');
+var trackerAvatar = document.getElementById('trackerDcAvatar');
+var trackerDpBadge = document.getElementById('trackerDpBadge');
+var userTitle = document.getElementById('trackerUserTitle');
+var userSub = document.getElementById('trackerUserSub');
+var signInBtn = document.getElementById('trackerSignInBtn');
+var ordersBox = document.getElementById('savedOrdersBox');
+var ordersList = document.getElementById('savedOrdersList');
+var formBox = document.getElementById('dcSignInFormBox');
+var loggedBox = document.getElementById('dcLoggedInBox');
+
+if (!currentUser) {
+navLabel.textContent = 'PROFILE';
+navAvatar.style.display = 'none';
+navDpBadge.style.display = 'none';
+navIcon.style.display = 'inline';
+trackerAvatar.style.display = 'none';
+trackerDpBadge.style.display = 'none';
+userTitle.textContent = 'GUEST PLAYER';
+userSub.textContent = 'Sign in with Discord or Create Account to save order status';
+signInBtn.textContent = 'SIGN IN / UP';
+ordersBox.style.display = 'none';
+formBox.style.display = 'block';
+loggedBox.style.display = 'none';
+return;
+}
+
+navLabel.textContent = currentUser.username;
+navIcon.style.display = 'none';
+navAvatar.style.display = 'none';
+trackerAvatar.style.display = 'none';
+
+renderDpElement(navDpBadge, currentUser, false);
+renderDpElement(trackerDpBadge, currentUser, true);
+renderDpElement(document.getElementById('activeDpPreview'), currentUser, true);
+
+userTitle.textContent = currentUser.username;
+userSub.textContent = currentUser.meta;
+signInBtn.textContent = 'ACCOUNT';
+
+formBox.style.display = 'none';
+loggedBox.style.display = 'block';
+document.getElementById('activeDcName').textContent = currentUser.username;
+document.getElementById('activeDcMeta').textContent = currentUser.meta;
+
+var activeSwatches = document.querySelectorAll('#activeColorSwatches .dp-swatch');
+var curColor = currentUser.dpColor || DP_COLORS[0];
+for (var s = 0; s < activeSwatches.length; s++) {
+if (activeSwatches[s].getAttribute('data-color') === curColor) {
+activeSwatches[s].classList.add('selected');
+} else {
+activeSwatches[s].classList.remove('selected');
+}
+}
+
+var orders = getUserOrders(currentUser.id);
+ordersBox.style.display = 'block';
+if (orders.length === 0) {
+ordersList.innerHTML = '<div style="font-size:11px; color:var(--text-muted);">No orders saved yet for ' + currentUser.username + '.</div>';
+} else {
+var html = '';
+for (var i = 0; i < orders.length; i++) {
+var o = orders[i];
+html += '<div class="sub-box" style="margin-bottom:8px; padding:10px 12px;">' +
+'<div style="font-family:var(--font-pixel); font-size:10px; color:#fff;">#' + o.code + ' • ' + o.itemName + '</div>' +
+'<div style="font-size:11px; color:#fde047; margin-top:4px;">Status: Awaiting Verification • Drop: ' + o.eta + '</div>' +
+'</div>';
+}
+ordersList.innerHTML = html;
+}
+}
+
+function checkDiscordHashCallback() {
+if (window.location.hash && window.location.hash.indexOf('access_token=') !== -1) {
+var params = new URLSearchParams(window.location.hash.substring(1));
+var token = params.get('access_token');
+if (token) {
+fetch('https://discord.com/api/users/@me', {
+headers: { Authorization: 'Bearer ' + token }
+})
+.then(function (res) { return res.json(); })
+.then(function (dcUser) {
+if (dcUser && dcUser.id) {
+var avatarUrl = dcUser.avatar
+? ('https://cdn.discordapp.com/avatars/' + dcUser.id + '/' + dcUser.avatar + '.png')
+: '';
+currentUser = {
+id: 'dc_' + dcUser.id,
+username: dcUser.global_name || dcUser.username,
+avatarUrl: avatarUrl,
+meta: 'Discord OAuth2 Verified (@' + dcUser.username + ')'
+};
+safeSetStorage(USER_KEY, JSON.stringify(currentUser));
+if (window.history && window.history.replaceState) {
+window.history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+renderUserProfile();
+showToast('Signed in with Discord as ' + currentUser.username);
+}
+})
+.catch(function () {
+showToast('Could not fetch Discord profile');
+});
+}
+}
+}
+
+function loadUserFromStorage() {
+try {
+var raw = safeGetStorage(USER_KEY);
+currentUser = raw ? JSON.parse(raw) : null;
+} catch (e) {
+currentUser = null;
+}
+renderUserProfile();
+checkDiscordHashCallback();
+}
+
+function switchAuthTab(tab) {
+var discordPane = document.getElementById('authPaneDiscord');
+var signupPane = document.getElementById('authPaneSignup');
+var btnDiscord = document.getElementById('tabBtnDiscord');
+var btnSignup = document.getElementById('tabBtnSignup');
+
+if (tab === 'signup') {
+discordPane.style.display = 'none';
+signupPane.style.display = 'block';
+btnDiscord.classList.remove('active');
+btnSignup.classList.add('active');
+updateSignupDpPreview();
+} else {
+discordPane.style.display = 'block';
+signupPane.style.display = 'none';
+btnDiscord.classList.add('active');
+btnSignup.classList.remove('active');
+}
+}
+
+function openDcModal(defaultTab) {
+renderUserProfile();
+if (!currentUser && defaultTab) {
+switchAuthTab(defaultTab);
+}
+document.getElementById('dcModal').classList.add('open');
+}
+
+function closeDcModal() {
+document.getElementById('dcModal').classList.remove('open');
+}
+
+function selectMcEdition(btn) {
+if (!btn) return;
+var edition = btn.getAttribute('data-edition') || 'Cracked';
+var hiddenInput = document.getElementById('regMcEdition');
+if (hiddenInput) hiddenInput.value = edition;
+var btns = document.querySelectorAll('#mcEditionButtons .edition-pill-btn');
+for (var i = 0; i < btns.length; i++) {
+btns[i].classList.remove('active');
+}
+btn.classList.add('active');
+}
+
+function updateSignupDpPreview() {
+var box = document.getElementById('signupDpPreview');
+var ignVal = document.getElementById('regMcIgn') ? document.getElementById('regMcIgn').value.trim() : '';
+var userVal = document.getElementById('regUsername') ? document.getElementById('regUsername').value.trim() : '';
+var labelSource = ignVal || userVal || 'Z';
+box.style.background = signupDpColor;
+if (signupDpPhoto) {
+box.innerHTML = '<img src="' + signupDpPhoto + '" alt="DP" />';
+} else {
+box.textContent = getInitialLetter(labelSource);
+}
+}
+
+var __pwdHintShown = false;
+function triggerPasswordSuggestHint() {
+if (!__pwdHintShown) {
+__pwdHintShown = true;
+showToast('Use Google Suggest Password on keyboard bar');
+}
+}
+
+function toggleRegPasswordVisibility() {
+var inp = document.getElementById('regPassword');
+if (!inp) return;
+inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+
+function selectDpColor(btn, mode) {
+var chosen = btn.getAttribute('data-color') || DP_COLORS[0];
+var containerId = mode === 'active' ? 'activeColorSwatches' : 'signupColorSwatches';
+var buttons = document.querySelectorAll('#' + containerId + ' .dp-swatch');
+for (var i = 0; i < buttons.length; i++) {
+buttons[i].classList.remove('selected');
+}
+btn.classList.add('selected');
+
+if (mode === 'active' && currentUser) {
+currentUser.dpColor = chosen;
+currentUser.avatarUrl = '';
+safeSetStorage(USER_KEY, JSON.stringify(currentUser));
+renderUserProfile();
+showToast('DP color updated');
+} else {
+signupDpColor = chosen;
+signupDpPhoto = '';
+var clearBtn = document.getElementById('clearSignupPhotoBtn');
+if (clearBtn) clearBtn.style.display = 'none';
+updateSignupDpPreview();
+}
+}
+
+function handleDpFileUpload(event, mode) {
+var file = event.target && event.target.files ? event.target.files[0] : null;
+if (!file) return;
+var reader = new FileReader();
+reader.onload = function (e) {
+var img = new Image();
+img.onload = function () {
+var canvas = document.createElement('canvas');
+var size = 160;
+canvas.width = size;
+canvas.height = size;
+var ctx = canvas.getContext('2d');
+var minSide = Math.min(img.width, img.height);
+var sx = (img.width - minSide) / 2;
+var sy = (img.height - minSide) / 2;
+ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+if (mode === 'active' && currentUser) {
+currentUser.avatarUrl = dataUrl;
+safeSetStorage(USER_KEY, JSON.stringify(currentUser));
+renderUserProfile();
+showToast('Profile DP updated');
+} else {
+signupDpPhoto = dataUrl;
+var clearBtn = document.getElementById('clearSignupPhotoBtn');
+if (clearBtn) clearBtn.style.display = 'inline-block';
+updateSignupDpPreview();
+}
+};
+img.src = e.target.result;
+};
+reader.readAsDataURL(file);
+}
+
+function clearCustomDpPhoto(mode) {
+if (mode === 'signup') {
+signupDpPhoto = '';
+var inp = document.getElementById('dpPhotoInput');
+if (inp) inp.value = '';
+var clearBtn = document.getElementById('clearSignupPhotoBtn');
+if (clearBtn) clearBtn.style.display = 'none';
+updateSignupDpPreview();
+}
+}
+
+function getRegisteredAccounts() {
+try {
+var raw = safeGetStorage(ACCOUNTS_KEY);
+return raw ? JSON.parse(raw) : {};
+} catch (err) {
+return {};
+}
+}
+
+function saveRegisteredAccounts(accountsObj) {
+safeSetStorage(ACCOUNTS_KEY, JSON.stringify(accountsObj));
+}
+
+function submitCreateAccount(e) {
+e.preventDefault();
+var mcIgn = document.getElementById('regMcIgn').value.trim();
+var edition = document.getElementById('regMcEdition') ? document.getElementById('regMcEdition').value : 'Cracked';
+var username = document.getElementById('regUsername').value.trim();
+var password = document.getElementById('regPassword').value;
+
+if (!mcIgn || !edition || !username || !password) return;
+
+var normalizedUsername = username.toLowerCase();
+var accounts = getRegisteredAccounts();
+
+if (Object.prototype.hasOwnProperty.call(accounts, normalizedUsername)) {
+var userInput = document.getElementById('regUsername');
+if (userInput) {
+userInput.focus();
+}
+showToast('Username "' + username + '" already taken! Choose another');
+return;
+}
+
+var newAccount = {
+id: 'acc_' + normalizedUsername.replace(/[^a-z0-9_]/g, '_'),
+username: username,
+mcIgn: mcIgn,
+edition: edition,
+dpColor: signupDpColor,
+avatarUrl: signupDpPhoto || '',
+meta: 'IGN: ' + mcIgn + ' • ' + edition
+};
+
+accounts[normalizedUsername] = newAccount;
+saveRegisteredAccounts(accounts);
+currentUser = newAccount;
+
+safeSetStorage(USER_KEY, JSON.stringify(currentUser));
+
+// Trigger browser / Google Password Manager save prompt when supported
+try {
+if (window.PasswordCredential && navigator.credentials && navigator.credentials.store) {
+var cred = new window.PasswordCredential({
+id: username,
+name: mcIgn + ' (' + edition + ')',
+password: password
+});
+navigator.credentials.store(cred).catch(function () {});
+}
+} catch (err) {}
+
+renderUserProfile();
+closeDcModal();
+showToast('Account created for ' + username);
+}
+
+function startDiscordOAuth() {
+var cleanRedirect = window.location.href.split('#')[0].split('?')[0];
+var redirectUri = encodeURIComponent(cleanRedirect);
+var oauthUrl = 'https://discord.com/oauth2/authorize?client_id=' + DISCORD_CLIENT_ID +
+'&response_type=token&redirect_uri=' + redirectUri + '&scope=identify';
+window.location.href = oauthUrl;
+}
+
+function signOutDc() {
+currentUser = null;
+safeRemoveStorage(USER_KEY);
+renderUserProfile();
+showToast('Signed out');
+}
+
+function toggleMenuDrawer() {
+document.getElementById('drawerMenu').classList.toggle('open');
+}
+
+function closeMenuDrawer() {
+document.getElementById('drawerMenu').classList.remove('open');
+}
+
+function toggleGiftCardGuide() {
+var box = document.getElementById('giftCardGuideBox');
+box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'block' : 'none';
+}
+
+function applyGiftCardGuideForItem(item) {
+var img = document.getElementById('giftCardGuideImg');
+var cap = document.getElementById('giftCardGuideCaption');
+if (item && item.id === 'server') {
+img.src = 'https://i.ibb.co/vv1QJ5zs/Screenshot-20261213-190104-Chrome.jpg';
+cap.textContent = 'RyzenMC Server Setup Gift Card Details Guide';
+} else {
+img.src = 'https://i.ibb.co/hJd44vMg/Screenshot-20261213-190039-Chrome.jpg';
+cap.textContent = 'Aroxic PvP Aura Edition Pack Gift Card Details Guide';
+}
+}
+
+function openOrderFor(item) {
+selectedItem = item;
+applyGiftCardGuideForItem(item);
+document.getElementById('giftCardGuideBox').style.display = 'none';
+var stats = getDeliveryStats();
+document.getElementById('checkoutItemName').textContent = item.name;
+document.getElementById('checkoutItemPrice').textContent = '₹' + item.price + ' (50% OFF from ₹' + item.oldPrice + ')';
+document.getElementById('checkoutEtaText').textContent =
+'Delivery at 4:00 PM ' + stats.dayLabel + ' (' + stats.etaText + ')';
+document.getElementById('orderStepBox').style.display = 'block';
+document.getElementById('orderConfirmedBox').style.display = 'none';
+document.getElementById('orderModal').classList.add('open');
+}
+
+function openSelectedOrder() {
+openOrderFor(selectedItem);
+}
+
+function closeOrderModal() {
+document.getElementById('orderModal').classList.remove('open');
+}
+
+function orderItem(key) {
+var itemKey = ITEMS[key] ? key : 'pack';
+var item = ITEMS[itemKey];
+if (!cartItems[itemKey] || cartItems[itemKey] < 1) {
+cartItems[itemKey] = 1;
+}
+syncCartBadge();
+openOrderFor(item);
+}
+
+function addItemCart(key) {
+var itemKey = ITEMS[key] ? key : 'pack';
+var item = ITEMS[itemKey];
+cartItems[itemKey] = (cartItems[itemKey] || 0) + 1;
+syncCartBadge();
+selectedItem = item;
+showToast('Added ' + item.name);
+}
+
+function removeSavedOrdersForItem(item) {
+if (!currentUser || !currentUser.id || !item) return false;
+var list = getUserOrders(currentUser.id);
+if (!list || list.length === 0) return false;
+
+var filtered = list.filter(function (entry) {
+if (!entry) return false;
+if (entry.itemId && entry.itemId === item.id) return false;
+if (entry.itemName && entry.itemName === item.name) return false;
+if (item.id === 'pack' && entry.itemName && entry.itemName.toLowerCase().indexOf('aura') !== -1) return false;
+if (item.id === 'server' && entry.itemName && entry.itemName.toLowerCase().indexOf('ryzenmc') !== -1) return false;
+return true;
+});
+
+if (filtered.length !== list.length) {
+safeSetStorage(ORDERS_PREFIX + currentUser.id, JSON.stringify(filtered));
+renderUserProfile();
+return true;
+}
+return false;
+}
+
+function removeItemCart(key) {
+var itemKey = ITEMS[key] ? key : 'pack';
+var item = ITEMS[itemKey];
+var hadInCart = Boolean(cartItems[itemKey]);
+
+if (hadInCart) {
+cartItems[itemKey] -= 1;
+if (cartItems[itemKey] <= 0) {
+delete cartItems[itemKey];
+}
+syncCartBadge();
+}
+
+var removedSaved = removeSavedOrdersForItem(item);
+
+if (!hadInCart && !removedSaved) {
+showToast(item.name + ' is not in cart or saved orders');
+return;
+}
+
+if (hadInCart && removedSaved) {
+showToast('Removed ' + item.name + ' from cart & saved orders');
+} else if (removedSaved) {
+showToast('Removed ' + item.name + ' from saved orders');
+} else {
+showToast('Removed ' + item.name + ' from cart');
+}
+}
+
+function copyOrderSummary() {
+var who = currentUser ? currentUser.username : 'Guest';
+var txt = selectedItem.name + ' - ₹' + selectedItem.price + ' (DC: ' + who + ')';
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(txt).then(function () {
+showToast('Copied order summary');
+});
+} else {
+showToast(txt);
+}
+}
+
+function confirmFormSubmitted() {
+var stats = getDeliveryStats();
+var code = 'ZYL-' + Math.floor(1000 + Math.random() * 9000);
+
+if (!currentUser) {
+var guestTag = 'Guest_' + Math.floor(1000 + Math.random() * 9000);
+currentUser = {
+id: 'guest_' + guestTag,
+username: guestTag,
+avatarUrl: '',
+meta: 'Saved Guest Order Profile'
+};
+safeSetStorage(USER_KEY, JSON.stringify(currentUser));
+}
+
+var etaLabel = '4:00 PM ' + stats.dayLabel + ' (' + stats.etaText + ')';
+saveUserOrder(currentUser.id, {
+code: code,
+itemId: selectedItem.id,
+itemName: selectedItem.name,
+eta: etaLabel
+});
+
+renderUserProfile();
+document.getElementById('orderStepBox').style.display = 'none';
+document.getElementById('orderConfirmedBox').style.display = 'block';
+document.getElementById('confirmedDetailText').textContent =
+'Order #' + code + ' saved under ' + currentUser.username + '. Delivery at ' + etaLabel + ' after code verification.';
+}
+
+function openPhotoModal(src, caption) {
+document.getElementById('photoFullImg').src = src;
+document.getElementById('photoCaption').textContent = caption;
+document.getElementById('photoModal').classList.add('open');
+}
+
+function closePhotoModal() {
+document.getElementById('photoModal').classList.remove('open');
+}
+
+(function enableRightToLeftSwipeBack() {
+var startX = 0;
+var startY = 0;
+var tracking = false;
+
+function onTouchStart(e) {
+if (!e.touches || e.touches.length !== 1) return;
+startX = e.touches[0].clientX;
+startY = e.touches[0].clientY;
+tracking = true;
+}
+
+function onTouchEnd(e) {
+if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
+tracking = false;
+var endX = e.changedTouches[0].clientX;
+var endY = e.changedTouches[0].clientY;
+var dx = endX - startX;
+var dy = endY - startY;
+
+// Right-to-left horizontal swipe (dx < -75px and more horizontal than vertical)
+if (dx < -75 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+var photoModal = document.getElementById('photoModal');
+var orderModal = document.getElementById('orderModal');
+var dcModal = document.getElementById('dcModal');
+var drawer = document.getElementById('drawerMenu');
+
+if (photoModal && photoModal.classList.contains('open')) {
+closePhotoModal();
+} else if (orderModal && orderModal.classList.contains('open')) {
+closeOrderModal();
+} else if (dcModal && dcModal.classList.contains('open')) {
+closeDcModal();
+} else if (drawer && drawer.classList.contains('open')) {
+closeMenuDrawer();
+} else if (window.location.hash && window.location.hash !== '#top') {
+window.location.hash = '#top';
+} else if (window.history && window.history.length > 1) {
+window.history.back();
+}
+}
+}
+
+document.addEventListener('touchstart', onTouchStart, { passive: true });
+document.addEventListener('touchend', onTouchEnd, { passive: true });
+})();
+
+refreshDeliveryUI();
+loadUserFromStorage();
+setInterval(refreshDeliveryUI, 1000);
+</script>
+</body>
+</html>
