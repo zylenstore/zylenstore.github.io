@@ -1042,6 +1042,61 @@ Tap any photo to open full screen.
 </div>
 </section>
 
+<!-- Aroxic PvP Classic Free Pack Card -->
+<section class="card" style="margin-top:8px;">
+<img
+src="https://i.ibb.co/0ywjQB7v/Aroxic-PFP.png"
+alt="Aroxic PvP Classic Logo"
+class="floating-logo"
+/>
+
+<span class="tag-pill">🎁 FREE</span>
+<h2 class="card-title">AROXIC PVP CLASSIC</h2>
+<p class="card-sub">
+This pack also supports Minecraft Rust Edition.<br />
+Aroxic PvP Classic is a texture pack for Minecraft.<br />
+You can get this pack completely free.<br />
+Just tap the Claim button below to get it.
+</p>
+
+<div class="price-line">
+<span style="font-size:16px; color:var(--text-muted);">₹</span>
+<span class="price-now" id="classicPrice">95</span>
+<span style="font-size:11px; color:var(--text-muted); margin-left:auto;">One-time purchase</span>
+</div>
+
+<div class="sub-box">
+<div style="font-family:var(--font-pixel); font-size:11px; color:#fff; margin-bottom:8px;">COUPON CODE</div>
+<div style="display:flex; gap:8px;">
+<input type="text" id="classicCoupon" placeholder="Paste code here" autocomplete="off" autocapitalize="characters" aria-label="Coupon code"
+onkeydown="if (event.key === 'Enter') applyClassicCoupon()"
+style="flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid var(--border-purple); background:#09080f; color:#fff; font-size:16px;" />
+<button type="button" class="btn-secondary" id="classicCouponBtn" style="margin-top:0; width:auto;" onclick="applyClassicCoupon()">Submit</button>
+</div>
+</div>
+
+<div class="media-block">
+<div style="font-family:var(--font-pixel); font-size:11px; color:#fff; margin-bottom:6px;">
+AROXIC PVP CLASSIC SHOWCASE
+</div>
+<p style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">
+Tap any photo to open full screen.
+</p>
+
+<div class="shot-card" onclick="openPhotoModal('https://i.ibb.co/Y7bDgM98/2026-12-28-16-46-09.png', 'Aroxic PvP Classic #1')">
+<img src="https://i.ibb.co/Y7bDgM98/2026-12-28-16-46-09.png" alt="Aroxic PvP Classic preview 1" />
+<span class="shot-label">#1 PACK PREVIEW</span>
+</div>
+
+<div class="shot-card" onclick="openPhotoModal('https://i.ibb.co/DDBzY8c5/2026-12-27-20-49-10.png', 'Aroxic PvP Classic #2')">
+<img src="https://i.ibb.co/DDBzY8c5/2026-12-27-20-49-10.png" alt="Aroxic PvP Classic preview 2" />
+<span class="shot-label">#2 PACK PREVIEW</span>
+</div>
+</div>
+
+<button type="button" class="btn-primary" id="classicBtn" onclick="classicAction()">• ORDER NOW</button>
+</section>
+
 </div>
 
 <div style="text-align:center;">
@@ -1294,11 +1349,21 @@ Awaiting manual verification for 4:00 PM delivery.
 
 <div class="status-toast" id="toast">Updated</div>
 
+<style>
+.coupon-pop { position:fixed; left:50%; top:50%; z-index:9999; transform:translate(-50%,-50%); pointer-events:none; background:#17132a; border:2px solid var(--purple-bright); border-radius:18px; padding:18px 24px; text-align:center; color:#fff; font-family:var(--font-pixel); font-size:12px; line-height:1.8; box-shadow:0 20px 50px rgba(0,0,0,0.8); animation:couponPop 1.8s ease forwards; }
+@keyframes couponPop { 0% { opacity:0; transform:translate(-50%,-50%) scale(0.5); } 15% { opacity:1; transform:translate(-50%,-50%) scale(1.1); } 25%, 80% { opacity:1; transform:translate(-50%,-50%) scale(1); } 100% { opacity:0; transform:translate(-50%,-50%) scale(0.9); } }
+</style>
+
 <script>
 // Your Discord Developer Portal Application ID
 var DISCORD_CLIENT_ID = '1581672064140443822';
 
 var ITEMS = {
+classic: {
+id: 'classic',
+name: 'Aroxic PvP Classic',
+price: 95
+},
 pack: {
 id: 'pack',
 name: 'Aroxic PvP Aura Edition (16x Pack)',
@@ -1819,6 +1884,9 @@ var cap = document.getElementById('giftCardGuideCaption');
 if (item && item.id === 'server') {
 img.src = 'https://i.ibb.co/vv1QJ5zs/Screenshot-20261213-190104-Chrome.jpg';
 cap.textContent = 'RyzenMC Server Setup Gift Card Details Guide';
+} else if (item && item.id === 'classic') {
+img.src = 'https://i.ibb.co/hJd44vMg/Screenshot-20261213-190039-Chrome.jpg';
+cap.textContent = 'Aroxic PvP Classic Gift Card Details Guide';
 } else {
 img.src = 'https://i.ibb.co/hJd44vMg/Screenshot-20261213-190039-Chrome.jpg';
 cap.textContent = 'Aroxic PvP Aura Edition Pack Gift Card Details Guide';
@@ -1831,7 +1899,7 @@ applyGiftCardGuideForItem(item);
 document.getElementById('giftCardGuideBox').style.display = 'none';
 var stats = getDeliveryStats();
 document.getElementById('checkoutItemName').textContent = item.name;
-document.getElementById('checkoutItemPrice').textContent = '₹' + item.price + ' (50% OFF from ₹' + item.oldPrice + ')';
+document.getElementById('checkoutItemPrice').textContent = '₹' + item.price + (item.oldPrice ? ' (50% OFF from ₹' + item.oldPrice + ')' : '');
 document.getElementById('checkoutEtaText').textContent =
 'Delivery at 4:00 PM ' + stats.dayLabel + ' (' + stats.etaText + ')';
 document.getElementById('orderStepBox').style.display = 'block';
@@ -1845,6 +1913,39 @@ openOrderFor(selectedItem);
 
 function closeOrderModal() {
 document.getElementById('orderModal').classList.remove('open');
+}
+
+var classicUnlocked = false;
+
+function applyClassicCoupon() {
+if (classicUnlocked) return;
+var code = document.getElementById('classicCoupon').value.trim().toUpperCase();
+if (code !== 'ZS2027') {
+showToast('Invalid coupon code');
+return;
+}
+classicUnlocked = true;
+document.getElementById('classicPrice').textContent = '0';
+document.getElementById('classicBtn').textContent = '• CLAIM';
+document.getElementById('classicCoupon').disabled = true;
+document.getElementById('classicCouponBtn').disabled = true;
+document.getElementById('classicCouponBtn').textContent = 'Applied ✓';
+delete cartItems.classic;
+syncCartBadge();
+if (selectedItem.id === 'classic') selectedItem = ITEMS.pack;
+var pop = document.createElement('div');
+pop.className = 'coupon-pop';
+pop.innerHTML = '🎉 COUPON APPLIED<br />PRICE IS NOW ₹0';
+document.body.appendChild(pop);
+setTimeout(function () { pop.remove(); }, 1800);
+}
+
+function classicAction() {
+if (classicUnlocked) {
+window.open('https://cutt.ly/IyXm9Mny', '_blank', 'noopener');
+} else {
+orderItem('classic');
+}
 }
 
 function orderItem(key) {
